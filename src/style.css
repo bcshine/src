@@ -1725,90 +1725,127 @@ img {
   }
 }
 
-/* Footer */
+/* ==========================================================================
+   Clean & Standard Footer
+   ========================================================================== */
 .footer {
-  background: #0f172a;
-  color: #f8fafc;
-  padding-top: 60px;
+  background: #090f1d;
+  color: #94a3b8;
+  padding: 42px 0 32px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  font-size: 0.86rem;
 }
 
-.footer-content {
-  display: grid;
-  grid-template-columns: 1.5fr 1fr 1.2fr;
-  gap: 40px;
-  margin-bottom: 40px;
+.footer-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 18px;
+  margin-bottom: 20px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  flex-wrap: wrap;
+  gap: 14px;
 }
 
-.footer .brand-logo {
+.footer-header .brand-logo {
   color: #ffffff;
-  font-size: 1.45rem;
+  font-size: 1.35rem;
   display: inline-flex;
   align-items: center;
 }
 
-.footer .brand-logo .logo-accent {
-  color: #fcd34d; /* High-contrast bright gold in dark footer */
+.footer-header .logo-accent {
+  color: #fcd34d;
   font-weight: 900;
 }
 
-.footer .brand-logo .logo-sub {
+.footer-header .logo-sub {
   color: #cbd5e1;
-  font-size: 0.88rem;
+  font-size: 0.85rem;
   font-weight: 700;
   margin-left: 6px;
 }
 
-.footer-slogan {
-  font-size: 0.9rem;
-  color: #94a3b8;
-  margin: 14px 0;
+.footer-header-promise {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.86rem;
 }
 
-.footer-guarantee {
-  display: inline-block;
-  background: rgba(255, 255, 255, 0.1);
-  color: var(--accent-gold-border);
-  padding: 6px 14px;
-  border-radius: var(--radius-pill);
-  font-size: 0.8rem;
+.promise-tag {
+  background: rgba(252, 211, 77, 0.15);
+  color: #fcd34d;
+  font-weight: 800;
+  font-size: 0.76rem;
+  padding: 3px 8px;
+  border-radius: 4px;
+  border: 1px solid rgba(252, 211, 77, 0.3);
+}
+
+.promise-text {
+  color: #fcd34d;
   font-weight: 700;
 }
 
-.footer-links h4,
-.footer-contact h4 {
-  font-size: 1rem;
-  margin-bottom: 16px;
-  color: #f8fafc;
-}
-
-.footer-links ul {
-  list-style: none;
+.footer-body {
   display: flex;
   flex-direction: column;
   gap: 8px;
+  line-height: 1.75;
 }
 
-.footer-links a {
+.footer-info-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 12px;
   color: #94a3b8;
-  font-size: 0.9rem;
+}
+
+.footer-info-row strong {
+  color: #cbd5e1;
+  font-weight: 600;
+}
+
+.footer-info-row .sep {
+  color: rgba(255, 255, 255, 0.18);
+  font-size: 0.72rem;
+}
+
+.footer-link {
+  color: #cbd5e1;
+  text-decoration: none;
   transition: color var(--transition-fast);
 }
 
-.footer-links a:hover {
-  color: #ffffff;
+.footer-link:hover {
+  color: #fcd34d;
+  text-decoration: underline;
 }
 
-.footer-contact p {
-  font-size: 0.88rem;
-  color: #94a3b8;
-  margin-bottom: 6px;
+.footer-kakao-link {
+  display: inline-flex;
+  align-items: center;
+  background: #fee500;
+  color: #191919 !important;
+  font-weight: 800;
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-size: 0.78rem;
+  text-decoration: none;
+}
+
+.footer-kakao-link:hover {
+  background: #fae100;
 }
 
 .footer-bottom {
-  padding: 20px 0;
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  margin-top: 24px;
+  padding-top: 18px;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
   color: #64748b;
-  font-size: 0.82rem;
+  font-size: 0.8rem;
 }
 
 /* Lightbox Modal */
@@ -1955,6 +1992,16 @@ img {
   .founder-badge-card { right: 12px; bottom: 12px; padding: 14px 20px; }
   .testimonials-grid { grid-template-columns: 1fr; gap: 18px; }
   .proof-numbers-grid { grid-template-columns: repeat(2, 1fr); gap: 14px; }
+  .footer-trust-banner {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+    padding: 20px 24px;
+  }
+  .trust-badge-divider {
+    width: 100%;
+    height: 1px;
+  }
   .footer-content { grid-template-columns: 1fr; gap: 32px; }
   .three-no-items { grid-template-columns: 1fr; gap: 14px; }
 }
@@ -2011,7 +2058,7 @@ img {
     width: 100%;
     max-width: 320px;
   }
-  .hero-stats-grid {
+  .hero-stats-grid { 
     max-width: 360px;
   }
   .stat-number { font-size: 1.3rem; }
@@ -2080,6 +2127,21 @@ img {
     right: 14px;
     padding: 10px 14px;
     font-size: 0.88rem;
+  }
+
+  /* Footer Mobile */
+  .footer-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+  .footer-info-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 3px;
+  }
+  .footer-info-row .sep {
+    display: none;
   }
 }
 
