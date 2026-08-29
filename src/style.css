@@ -904,48 +904,73 @@ img {
   background: var(--bg-subtle);
 }
 
+.table-scroll-hint {
+  display: inline-block;
+  text-align: center;
+  font-size: 0.82rem;
+  color: var(--accent-navy);
+  font-weight: 700;
+  margin-bottom: 12px;
+  background: rgba(212, 175, 55, 0.15);
+  border: 1px solid rgba(212, 175, 55, 0.35);
+  padding: 6px 14px;
+  border-radius: var(--radius-pill);
+}
+
 .table-responsive {
   overflow-x: auto;
-  margin-top: 40px;
+  margin-top: 10px;
   background: #ffffff;
   border: 1px solid var(--border-color);
   border-radius: var(--radius-lg);
   box-shadow: var(--shadow-sm);
-  padding: 10px;
+  padding: 8px;
+  -webkit-overflow-scrolling: touch;
 }
 
 .comparison-table {
   width: 100%;
   border-collapse: collapse;
-  text-align: left;
+  text-align: center;
 }
 
 .comparison-table th,
 .comparison-table td {
-  padding: 18px 22px;
+  padding: 16px 14px;
   border-bottom: 1px solid var(--border-color);
   vertical-align: middle;
-  font-size: 0.95rem;
+  font-size: 0.92rem;
+  word-break: keep-all;
+  text-align: center;
 }
 
 .comparison-table th {
-  font-size: 1rem;
-  font-weight: 700;
+  font-size: 0.96rem;
+  font-weight: 800;
   color: var(--text-main);
   background: #f8fafc;
+  text-align: center;
 }
 
 .col-category {
   width: 22%;
+  font-weight: 800;
+  color: var(--accent-navy);
+  white-space: nowrap;
+  text-align: center;
 }
 
 .col-standard {
   width: 38%;
   color: var(--text-muted);
+  text-align: center;
+  word-break: keep-all;
 }
 
 .col-godani {
   width: 40%;
+  text-align: center;
+  word-break: keep-all;
 }
 
 .comparison-table th.highlighted-col {
@@ -1142,11 +1167,13 @@ img {
   display: flex;
   flex-direction: column;
   gap: 14px;
+  text-align: center;
+  align-items: center;
 }
 
 .lineup-category {
   font-family: var(--font-en);
-  font-size: 0.8rem;
+  font-size: 0.82rem;
   font-weight: 800;
   color: var(--accent-gold);
   letter-spacing: 1.5px;
@@ -1155,42 +1182,88 @@ img {
 .lineup-info-box h3 {
   font-size: 1.65rem;
   color: var(--text-main);
+  text-align: center;
+  word-break: keep-all;
 }
 
 .lineup-summary {
-  font-size: 1rem;
+  font-size: 0.98rem;
   color: var(--text-sub);
   word-break: keep-all;
+  text-align: center;
+  line-height: 1.65;
+  max-width: 580px;
 }
 
 .lineup-features {
   list-style: none;
   display: flex;
   flex-direction: column;
-  gap: 8px;
-  margin: 6px 0;
+  gap: 10px;
+  margin: 10px 0;
+  width: 100%;
 }
 
 .lineup-features li {
+  background: #f8fafc;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: 12px 18px;
   display: flex;
-  align-items: flex-start;
-  gap: 8px;
-  font-size: 0.92rem;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 4px;
+  transition: all var(--transition-fast);
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.lineup-features li:hover {
+  border-color: var(--accent-navy);
+  background: #ffffff;
+  box-shadow: var(--shadow-sm);
+}
+
+.feature-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.96rem;
+  font-weight: 800;
+  color: var(--accent-navy);
+  word-break: keep-all;
+}
+
+.feature-desc {
+  font-size: 0.88rem;
   color: var(--text-sub);
+  word-break: keep-all;
+  line-height: 1.5;
+  text-align: center;
 }
 
 .check-icon {
-  color: var(--accent-navy);
+  color: var(--accent-gold);
   font-weight: 900;
 }
 
 .lineup-target {
   background: #f8fafc;
-  border-left: 3px solid var(--accent-navy);
-  padding: 10px 16px;
-  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  border: 1px solid var(--border-color);
+  padding: 10px 20px;
+  border-radius: var(--radius-pill);
   font-size: 0.88rem;
   color: var(--text-muted);
+  text-align: center;
+  width: 100%;
+  max-width: 480px;
+  word-break: keep-all;
+}
+
+.lineup-target strong {
+  color: var(--accent-navy);
+  margin-right: 4px;
 }
 
 /* Founder Story Section */
@@ -1963,14 +2036,25 @@ img {
   .tab-btn { flex-shrink: 0; padding: 9px 15px; font-size: 0.86rem; }
 
   /* Lineup details */
-  .lineup-detail-grid { padding: 18px 14px; }
+  .lineup-detail-grid { padding: 20px 14px; text-align: center; }
   .lineup-img { height: 220px; }
-  .lineup-info-box h3 { font-size: 1.3rem; }
+  .lineup-info-box h3 { font-size: 1.3rem; text-align: center; }
+  .lineup-summary { font-size: 0.92rem; text-align: center; }
+  .lineup-features li { padding: 10px 12px; }
+  .feature-title { font-size: 0.9rem; text-align: center; }
+  .feature-desc { font-size: 0.82rem; text-align: center; }
+  .lineup-target { font-size: 0.82rem; padding: 8px 12px; }
 
   /* Comparison Table */
   .table-responsive { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
-  .comparison-table { min-width: 480px; }
-  .comparison-table th, .comparison-table td { padding: 10px 12px; font-size: 0.85rem; }
+  .comparison-table { min-width: 520px; text-align: center; }
+  .comparison-table th, .comparison-table td { 
+    padding: 12px 10px; 
+    font-size: 0.84rem; 
+    text-align: center; 
+    word-break: keep-all; 
+  }
+  .col-category { white-space: nowrap; }
 
   /* Founder Roles */
   .six-roles-grid { grid-template-columns: repeat(2, 1fr); gap: 8px; }
