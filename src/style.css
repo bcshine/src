@@ -112,6 +112,15 @@ img {
   position: relative;
 }
 
+.contrast-section,
+.lineup-section,
+.founder-section,
+.proof-section,
+.faq-section {
+  content-visibility: auto;
+  contain-intrinsic-size: 1px 700px;
+}
+
 .section-subtitle {
   font-family: var(--font-en);
   font-size: 0.85rem;
@@ -2406,4 +2415,13 @@ img {
     padding: 8px 12px;
   }
   .floating-kakao-btn .floating-kakao-text { font-size: 0.8rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

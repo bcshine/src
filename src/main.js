@@ -1,36 +1,96 @@
 // GODANI TOUR (고다니투어) Official Web Application Script
+// Optimized for Core Web Vitals, Smooth Interactions & Accessibility
 
 document.addEventListener('DOMContentLoaded', () => {
 
-  // 1. Header Navbar Scroll Effect & Mobile Menu Toggle
+  // =========================================================================
+  // 1. Header Navbar Scroll Effect (Throttled with requestAnimationFrame)
+  // =========================================================================
   const navbar = document.getElementById('navbar');
   const mobileToggle = document.getElementById('mobile-toggle');
   const navLinks = document.getElementById('nav-links');
+  let ticking = false;
+
+  const handleScroll = () => {
+    if (window.scrollY > 40) {
+      if (!navbar.classList.contains('scrolled')) navbar.classList.add('scrolled');
+    } else {
+      if (navbar.classList.contains('scrolled')) navbar.classList.remove('scrolled');
+    }
+    ticking = false;
+  };
 
   window.addEventListener('scroll', () => {
-    if (window.scrollY > 50) {
-      navbar.classList.add('scrolled');
-    } else {
-      navbar.classList.remove('scrolled');
+    if (!ticking) {
+      window.requestAnimationFrame(handleScroll);
+      ticking = true;
     }
-  });
+  }, { passive: true });
 
-  if (mobileToggle) {
+  if (mobileToggle && navLinks) {
     mobileToggle.addEventListener('click', () => {
-      navLinks.classList.toggle('active');
+      const isExpanded = navLinks.classList.toggle('active');
+      mobileToggle.setAttribute('aria-expanded', String(isExpanded));
+    });
+
+    // Close mobile nav when clicking a link
+    navLinks.querySelectorAll('.nav-link').forEach(link => {
+      link.addEventListener('click', () => {
+        if (navLinks.classList.contains('active')) {
+          navLinks.classList.remove('active');
+          mobileToggle.setAttribute('aria-expanded', 'false');
+        }
+      });
     });
   }
 
-  // Close mobile nav when clicking a link
-  document.querySelectorAll('.nav-link').forEach(link => {
-    link.addEventListener('click', () => {
-      if (navLinks.classList.contains('active')) {
-        navLinks.classList.remove('active');
-      }
-    });
-  });
+  // =========================================================================
+  // 2. Animated Number Counters on Scroll (IntersectionObserver)
+  // =========================================================================
+  const animatedNumbers = document.querySelectorAll('.stat-number[data-target], .pnum');
+  
+  if ('IntersectionObserver' in window) {
+    const numberObserver = new IntersectionObserver((entries, observer) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const el = entry.target;
+          const rawTarget = el.getAttribute('data-target');
+          if (rawTarget) {
+            const target = parseInt(rawTarget, 10);
+            if (!isNaN(target)) {
+              let start = 0;
+              const duration = 1200;
+              const startTime = performance.now();
+              const suffix = el.textContent.replace(/[0-9]/g, '');
 
-  // 2. Representative Hero Visual Showcase Slider
+              const updateCount = (currentTime) => {
+                const elapsed = currentTime - startTime;
+                const progress = Math.min(elapsed / duration, 1);
+                // Ease out expo
+                const easeProgress = progress === 1 ? 1 : 1 - Math.pow(2, -10 * progress);
+                const current = Math.floor(easeProgress * target);
+                el.textContent = current + suffix;
+
+                if (progress < 1) {
+                  requestAnimationFrame(updateCount);
+                } else {
+                  el.textContent = target + suffix;
+                }
+              };
+              requestAnimationFrame(updateCount);
+            }
+          }
+          observer.unobserve(el);
+        }
+      });
+    }, { threshold: 0.2 });
+
+    animatedNumbers.forEach(el => numberObserver.observe(el));
+  }
+
+  // =========================================================================
+  // 3. Representative Hero Visual Showcase Slider
+  // =========================================================================
   const showcaseSlides = document.querySelectorAll('#showcase-slides .showcase-slide');
   const showcaseDots = document.querySelectorAll('#showcase-dots .dot');
   const showcaseChips = document.querySelectorAll('#showcase-chips .chip-btn');
@@ -81,11 +141,9 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   if (totalSlides > 0) {
-    // Initial start
     goToSlide(0);
     startShowcaseAutoplay();
 
-    // Prev / Next button clicks
     if (prevBtn) {
       prevBtn.addEventListener('click', (e) => {
         e.stopPropagation();
@@ -102,7 +160,6 @@ document.addEventListener('DOMContentLoaded', () => {
       });
     }
 
-    // Dot indicators clicks
     showcaseDots.forEach((dot, idx) => {
       dot.addEventListener('click', (e) => {
         e.stopPropagation();
@@ -111,7 +168,6 @@ document.addEventListener('DOMContentLoaded', () => {
       });
     });
 
-    // Category chips clicks
     showcaseChips.forEach((chip, idx) => {
       chip.addEventListener('click', (e) => {
         e.stopPropagation();
@@ -120,14 +176,15 @@ document.addEventListener('DOMContentLoaded', () => {
       });
     });
 
-    // Pause on hover over showcase card
     if (showcaseCard) {
-      showcaseCard.addEventListener('mouseenter', stopShowcaseAutoplay);
-      showcaseCard.addEventListener('mouseleave', startShowcaseAutoplay);
+      showcaseCard.addEventListener('mouseenter', stopShowcaseAutoplay, { passive: true });
+      showcaseCard.addEventListener('mouseleave', startShowcaseAutoplay, { passive: true });
     }
   }
 
-  // 3. 5 Tour Lineup Tab Switching
+  // =========================================================================
+  // 4. 5 Tour Lineup Tab Switching
+  // =========================================================================
   const tabBtns = document.querySelectorAll('#lineup-tabs .tab-btn');
   const tabContents = document.querySelectorAll('.lineup-content-wrapper .tab-content');
 
@@ -146,35 +203,49 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  // 4. Gallery Lightbox Modal
+  // =========================================================================
+  // 5. Gallery Lightbox Modal
+  // =========================================================================
   const galleryItems = document.querySelectorAll('.gallery-item');
   const lightbox = document.getElementById('lightbox');
   const lightboxImg = document.getElementById('lightbox-img');
   const lightboxClose = document.getElementById('lightbox-close');
 
+  function openLightbox(src) {
+    if (lightbox && lightboxImg && src) {
+      lightboxImg.src = src;
+      lightbox.classList.add('active');
+      document.body.style.overflow = 'hidden';
+    }
+  }
+
+  function closeLightbox() {
+    if (lightbox) {
+      lightbox.classList.remove('active');
+      document.body.style.overflow = '';
+    }
+  }
+
   galleryItems.forEach(item => {
     item.addEventListener('click', () => {
       const imgSrc = item.getAttribute('data-src');
-      if (imgSrc && lightboxImg && lightbox) {
-        lightboxImg.src = imgSrc;
-        lightbox.classList.add('active');
-      }
+      if (imgSrc) openLightbox(imgSrc);
     });
   });
 
-  if (lightboxClose && lightbox) {
-    lightboxClose.addEventListener('click', () => {
-      lightbox.classList.remove('active');
-    });
+  if (lightboxClose) {
+    lightboxClose.addEventListener('click', closeLightbox);
+  }
 
+  if (lightbox) {
     lightbox.addEventListener('click', (e) => {
-      if (e.target === lightbox) {
-        lightbox.classList.remove('active');
-      }
+      if (e.target === lightbox) closeLightbox();
     });
   }
 
-  // 5. FAQ Accordion Toggle
+  // =========================================================================
+  // 6. FAQ Accordion Toggle
+  // =========================================================================
   const faqItems = document.querySelectorAll('.faq-item');
 
   faqItems.forEach(item => {
@@ -183,18 +254,23 @@ document.addEventListener('DOMContentLoaded', () => {
       questionBtn.addEventListener('click', () => {
         const isActive = item.classList.contains('active');
         
-        // Collapse all
-        faqItems.forEach(i => i.classList.remove('active'));
+        faqItems.forEach(i => {
+          i.classList.remove('active');
+          const btn = i.querySelector('.faq-question');
+          if (btn) btn.setAttribute('aria-expanded', 'false');
+        });
 
-        // If wasn't active before, expand clicked item
         if (!isActive) {
           item.classList.add('active');
+          questionBtn.setAttribute('aria-expanded', 'true');
         }
       });
     }
   });
 
-  // 6. Policy & Terms Modals (개인정보처리방침 / 이용약관)
+  // =========================================================================
+  // 7. Policy & Terms Modals (개인정보처리방침 / 이용약관)
+  // =========================================================================
   const btnPrivacy = document.getElementById('btn-privacy');
   const btnTerms = document.getElementById('btn-terms');
   const modalPrivacy = document.getElementById('modal-privacy');
@@ -211,7 +287,7 @@ document.addEventListener('DOMContentLoaded', () => {
   function closePolicyModal(modal) {
     if (modal) {
       modal.classList.remove('active');
-      const anyActive = policyModals.some(m => m.classList.contains('active'));
+      const anyActive = policyModals.some(m => m.classList.contains('active')) || (lightbox && lightbox.classList.contains('active'));
       if (!anyActive) {
         document.body.style.overflow = '';
       }
@@ -232,7 +308,6 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // Close triggers inside policy modals
   policyModals.forEach(modal => {
     const closeBtns = modal.querySelectorAll('.policy-modal-close, .policy-close-btn');
     closeBtns.forEach(btn => {
@@ -246,15 +321,12 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  // Close on Escape key
+  // Global Escape Key Listener for all open modals
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') {
       policyModals.forEach(modal => closePolicyModal(modal));
-      if (lightbox && lightbox.classList.contains('active')) {
-        lightbox.classList.remove('active');
-      }
+      closeLightbox();
     }
   });
 
 });
-
