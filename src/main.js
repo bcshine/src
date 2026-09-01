@@ -194,4 +194,67 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   });
 
+  // 6. Policy & Terms Modals (개인정보처리방침 / 이용약관)
+  const btnPrivacy = document.getElementById('btn-privacy');
+  const btnTerms = document.getElementById('btn-terms');
+  const modalPrivacy = document.getElementById('modal-privacy');
+  const modalTerms = document.getElementById('modal-terms');
+  const policyModals = [modalPrivacy, modalTerms].filter(Boolean);
+
+  function openPolicyModal(modal) {
+    if (modal) {
+      modal.classList.add('active');
+      document.body.style.overflow = 'hidden';
+    }
+  }
+
+  function closePolicyModal(modal) {
+    if (modal) {
+      modal.classList.remove('active');
+      const anyActive = policyModals.some(m => m.classList.contains('active'));
+      if (!anyActive) {
+        document.body.style.overflow = '';
+      }
+    }
+  }
+
+  if (btnPrivacy && modalPrivacy) {
+    btnPrivacy.addEventListener('click', (e) => {
+      e.preventDefault();
+      openPolicyModal(modalPrivacy);
+    });
+  }
+
+  if (btnTerms && modalTerms) {
+    btnTerms.addEventListener('click', (e) => {
+      e.preventDefault();
+      openPolicyModal(modalTerms);
+    });
+  }
+
+  // Close triggers inside policy modals
+  policyModals.forEach(modal => {
+    const closeBtns = modal.querySelectorAll('.policy-modal-close, .policy-close-btn');
+    closeBtns.forEach(btn => {
+      btn.addEventListener('click', () => closePolicyModal(modal));
+    });
+
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) {
+        closePolicyModal(modal);
+      }
+    });
+  });
+
+  // Close on Escape key
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      policyModals.forEach(modal => closePolicyModal(modal));
+      if (lightbox && lightbox.classList.contains('active')) {
+        lightbox.classList.remove('active');
+      }
+    }
+  });
+
 });
+
