@@ -13,10 +13,16 @@
   <link rel="canonical" href="https://godanitour.vercel.app/">
   <meta name="naver-site-verification" content="c032cd1152e8cbe0a3892c2834d733417cfbd107">
 
-  <!-- Google Fonts -->
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="apple-touch-icon" href="/favicon.svg">
+
+  <!-- Preload Critical LCP Image -->
+  <link rel="preload" as="image" href="/images/tour-signature.webp" fetchpriority="high">
+
+  <!-- Google Fonts: Streamlined to required weights for faster FCP -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800;900&family=Noto+Sans+JP:wght@400;500;600;700;800&family=Noto+Sans+KR:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Noto+Sans+JP:wght@400;500;700&family=Noto+Sans+KR:wght@400;500;700;800&display=swap" rel="stylesheet">
 
   <!-- Schema.org Structured Data (JSON-LD) for Search Engines -->
   <script type="application/ld+json">
@@ -26,8 +32,8 @@
     "name": "고다니투어",
     "alternateName": "GODANI TOUR",
     "url": "https://godanitour.vercel.app/",
-    "logo": "https://godanitour.vercel.app/images/hh1.jpg.jpg",
-    "image": "https://godanitour.vercel.app/images/hh1.jpg.jpg",
+    "logo": "https://godanitour.vercel.app/images/tour-signature.webp",
+    "image": "https://godanitour.vercel.app/images/tour-signature.webp",
     "description": "일반 여행사는 손님을 보내지만, 고다니투어는 대표가 함께 떠납니다. 3無(옵션·팁·쇼핑 0%), 63개국 탐방, 600+ 비행 경험 대표의 100% 직접 인솔 프리미엄 목적 여행.",
     "telephone": "+82-10-2173-2707",
     "email": "daifudaniel@naver.com",
@@ -183,9 +189,9 @@
             <!-- Slides Showcase Container -->
             <div class="showcase-slider-wrapper">
               <div class="showcase-slides" id="showcase-slides">
-                <!-- Slide 1: 대표 직접 동행 -->
+                <!-- Slide 1: 대표 직접 동행 (LCP Primary) -->
                 <div class="showcase-slide active" data-index="0">
-                  <img src="/images/hh1.jpg.jpg" alt="고다니투어 대표 직접 동행 시그니처 투어" class="showcase-img">
+                  <img src="/images/tour-signature.webp" alt="고다니투어 대표 직접 동행 시그니처 투어" class="showcase-img" width="1200" height="554" fetchpriority="high">
                   <div class="slide-overlay">
                     <div class="slide-tag" data-i18n="showcase.slide1_tag">✈️ SIGNATURE DIRECT ESCORT</div>
                     <h3 class="slide-title" data-i18n="showcase.slide1_title">사흘에 한 번 비행기 타는 대표의 직접 인솔</h3>
@@ -195,7 +201,7 @@
 
                 <!-- Slide 2: 명문대·기업 탐방 -->
                 <div class="showcase-slide" data-index="1">
-                  <img src="/images/pp1.jpg.jpg" alt="명문대 기업 탐방 투어" class="showcase-img">
+                  <img src="/images/tour-univ.webp" alt="명문대 기업 탐방 투어" class="showcase-img" width="848" height="1200" loading="lazy" decoding="async">
                   <div class="slide-overlay">
                     <div class="slide-tag" data-i18n="showcase.slide2_tag">🎓 GLOBAL VISION & MOTIVATION</div>
                     <h3 class="slide-title" data-i18n="showcase.slide2_title">아이들의 눈빛과 미래를 바꾸는 명문대 탐방</h3>
@@ -205,7 +211,7 @@
 
                 <!-- Slide 3: 메디컬 & 뷰티 -->
                 <div class="showcase-slide" data-index="2">
-                  <img src="/images/pp2.jpg.jpg" alt="메디컬 뷰티 투어" class="showcase-img">
+                  <img src="/images/tour-medical.webp" alt="메디컬 뷰티 투어" class="showcase-img" width="759" height="1200" loading="lazy" decoding="async">
                   <div class="slide-overlay">
                     <div class="slide-tag" data-i18n="showcase.slide3_tag">🩺 MEDICAL & WELLNESS CARE</div>
                     <h3 class="slide-title" data-i18n="showcase.slide3_title">중의사 자격 대표의 건강 케어 & 안티에이징</h3>
@@ -215,7 +221,7 @@
 
                 <!-- Slide 4: 프라이빗 럭셔리 -->
                 <div class="showcase-slide" data-index="3">
-                  <img src="/images/pp4.jpg.jpg" alt="프라이빗 럭셔리 투어" class="showcase-img">
+                  <img src="/images/tour-luxury.webp" alt="프라이빗 럭셔리 투어" class="showcase-img" width="1200" height="554" loading="lazy" decoding="async">
                   <div class="slide-overlay">
                     <div class="slide-tag" data-i18n="showcase.slide4_tag">👑 PRIVATE LUXURY BESPOKE</div>
                     <h3 class="slide-title" data-i18n="showcase.slide4_title">단 한 팀만을 위한 100% 맞춤형 VIP 비스포크</h3>
@@ -225,7 +231,7 @@
 
                 <!-- Slide 5: 미식 & 웰니스 -->
                 <div class="showcase-slide" data-index="4">
-                  <img src="/images/pp5.jpg.jpg" alt="미식 웰니스 힐링 투어" class="showcase-img">
+                  <img src="/images/tour-wellness.webp" alt="미식 웰니스 힐링 투어" class="showcase-img" width="1080" height="1080" loading="lazy" decoding="async">
                   <div class="slide-overlay">
                     <div class="slide-tag" data-i18n="showcase.slide5_tag">🍃 GOURMET & HEALING JOURNEY</div>
                     <h3 class="slide-title" data-i18n="showcase.slide5_title">10회 이상 찾은 9개국 숨은 로컬 미식</h3>
@@ -411,20 +417,20 @@
       </div>
 
       <!-- Lineup Nav Tabs -->
-      <div class="lineup-tabs" id="lineup-tabs">
-        <button class="tab-btn active" data-tab="tab-univ">
+      <div class="lineup-tabs" id="lineup-tabs" role="tablist" aria-label="5대 투어 라인업">
+        <button class="tab-btn active" data-tab="tab-univ" role="tab" aria-selected="true" aria-controls="tab-univ" id="tab-btn-univ">
           <span class="tab-icon">🎓</span> <span data-i18n="lineup.tab_univ">명문대·기업 탐방</span>
         </button>
-        <button class="tab-btn" data-tab="tab-medical">
+        <button class="tab-btn" data-tab="tab-medical" role="tab" aria-selected="false" aria-controls="tab-medical" id="tab-btn-medical">
           <span class="tab-icon">🩺</span> <span data-i18n="lineup.tab_medical">메디컬 & 뷰티</span>
         </button>
-        <button class="tab-btn" data-tab="tab-kculture">
+        <button class="tab-btn" data-tab="tab-kculture" role="tab" aria-selected="false" aria-controls="tab-kculture" id="tab-btn-kculture">
           <span class="tab-icon">🇰🇷</span> <span data-i18n="lineup.tab_kculture">K-Culture</span>
         </button>
-        <button class="tab-btn" data-tab="tab-luxury">
+        <button class="tab-btn" data-tab="tab-luxury" role="tab" aria-selected="false" aria-controls="tab-luxury" id="tab-btn-luxury">
           <span class="tab-icon">👑</span> <span data-i18n="lineup.tab_luxury">프라이빗 럭셔리</span>
         </button>
-        <button class="tab-btn" data-tab="tab-wellness">
+        <button class="tab-btn" data-tab="tab-wellness" role="tab" aria-selected="false" aria-controls="tab-wellness" id="tab-btn-wellness">
           <span class="tab-icon">🍃</span> <span data-i18n="lineup.tab_wellness">미식 & 웰니스</span>
         </button>
       </div>
@@ -433,10 +439,10 @@
       <div class="lineup-content-wrapper">
 
         <!-- Tab 1: 명문대·기업 탐방 -->
-        <div class="tab-content active" id="tab-univ">
+        <div class="tab-content active" id="tab-univ" role="tabpanel" aria-labelledby="tab-btn-univ">
           <div class="lineup-detail-grid">
             <div class="lineup-image-box">
-              <img src="/images/pp1.jpg.jpg" alt="명문대 기업 탐방 투어" class="lineup-img">
+              <img src="/images/tour-univ.webp" alt="명문대 기업 탐방 투어" class="lineup-img" width="848" height="1200" loading="lazy" decoding="async">
               <div class="image-overlay-tag" data-i18n="lineup.tab1_tag">목적: 동기부여 & 비전 설계</div>
             </div>
             <div class="lineup-info-box">
@@ -467,10 +473,10 @@
         </div>
 
         <!-- Tab 2: 메디컬&뷰티 -->
-        <div class="tab-content" id="tab-medical">
+        <div class="tab-content" id="tab-medical" role="tabpanel" aria-labelledby="tab-btn-medical">
           <div class="lineup-detail-grid">
             <div class="lineup-image-box">
-              <img src="/images/pp2.jpg.jpg" alt="메디컬 뷰티 투어" class="lineup-img">
+              <img src="/images/tour-medical.webp" alt="메디컬 뷰티 투어" class="lineup-img" width="759" height="1200" loading="lazy" decoding="async">
               <div class="image-overlay-tag" data-i18n="lineup.tab2_tag">목적: 안티에이징 & 헬스 케어</div>
             </div>
             <div class="lineup-info-box">
@@ -501,10 +507,10 @@
         </div>
 
         <!-- Tab 3: K-Culture -->
-        <div class="tab-content" id="tab-kculture">
+        <div class="tab-content" id="tab-kculture" role="tabpanel" aria-labelledby="tab-btn-kculture">
           <div class="lineup-detail-grid">
             <div class="lineup-image-box">
-              <img src="/images/pp3.jpg.jpg" alt="K-Culture 프라이빗 투어" class="lineup-img">
+              <img src="/images/tour-kculture.webp" alt="K-Culture 프라이빗 투어" class="lineup-img" width="834" height="1200" loading="lazy" decoding="async">
               <div class="image-overlay-tag" data-i18n="lineup.tab3_tag">목적: 익스클루시브 K-컬처 체험</div>
             </div>
             <div class="lineup-info-box">
@@ -535,10 +541,10 @@
         </div>
 
         <!-- Tab 4: 프라이빗 럭셔리 -->
-        <div class="tab-content" id="tab-luxury">
+        <div class="tab-content" id="tab-luxury" role="tabpanel" aria-labelledby="tab-btn-luxury">
           <div class="lineup-detail-grid">
             <div class="lineup-image-box">
-              <img src="/images/pp4.jpg.jpg" alt="프라이빗 럭셔리 투어" class="lineup-img">
+              <img src="/images/tour-luxury.webp" alt="프라이빗 럭셔리 투어" class="lineup-img" width="1200" height="554" loading="lazy" decoding="async">
               <div class="image-overlay-tag" data-i18n="lineup.tab4_tag">목적: 100% 꼬스똠 맞춤 하이엔드</div>
             </div>
             <div class="lineup-info-box">
@@ -569,10 +575,10 @@
         </div>
 
         <!-- Tab 5: 미식&웰니스 -->
-        <div class="tab-content" id="tab-wellness">
+        <div class="tab-content" id="tab-wellness" role="tabpanel" aria-labelledby="tab-btn-wellness">
           <div class="lineup-detail-grid">
             <div class="lineup-image-box">
-              <img src="/images/pp5.jpg.jpg" alt="미식 웰니스 투어" class="lineup-img">
+              <img src="/images/tour-wellness.webp" alt="미식 웰니스 투어" class="lineup-img" width="1080" height="1080" loading="lazy" decoding="async">
               <div class="image-overlay-tag" data-i18n="lineup.tab5_tag">목적: 치유 & 셰프 힐링 미식</div>
             </div>
             <div class="lineup-info-box">
@@ -611,7 +617,7 @@
     <div class="container">
       <div class="founder-grid">
         <div class="founder-image-wrapper">
-          <img src="/images/founder_song.jpg" alt="고다니투어 송민우 대표" class="founder-main-img" loading="lazy" decoding="async">
+          <img src="/images/founder-song.webp" alt="고다니투어 송민우 대표" class="founder-main-img" width="881" height="598" loading="lazy" decoding="async">
           <div class="founder-badge-card">
             <span class="badge-number" data-i18n="founder.badge_num">600+</span>
             <span class="badge-text" data-i18n="founder.badge_text">비행 기록 & 사흘에 한 번 출국</span>
@@ -721,28 +727,28 @@
       <div class="gallery-wrapper">
         <h3 class="gallery-title text-center" data-i18n="proof.gallery_title">전 세계 63개국 현장 갤러리</h3>
         <div class="gallery-grid" id="gallery-grid">
-          <div class="gallery-item" data-src="/images/hh1.jpg.jpg">
-            <img src="/images/hh1.jpg.jpg" alt="고다니투어 현장 1" loading="lazy">
+          <div class="gallery-item" data-src="/images/gallery-1.webp">
+            <img src="/images/gallery-1-thumb.webp" alt="고다니투어 현장 1" width="500" height="231" loading="lazy" decoding="async">
             <div class="gallery-hover"><span>🔍 크게 보기</span></div>
           </div>
-          <div class="gallery-item" data-src="/images/pp6.jpg.jpg">
-            <img src="/images/pp6.jpg.jpg" alt="고다니투어 현장 2" loading="lazy">
+          <div class="gallery-item" data-src="/images/gallery-2.webp">
+            <img src="/images/gallery-2-thumb.webp" alt="고다니투어 현장 2" width="500" height="231" loading="lazy" decoding="async">
             <div class="gallery-hover"><span>🔍 크게 보기</span></div>
           </div>
-          <div class="gallery-item" data-src="/images/KakaoTalk_20250803_144145649_02.jpg">
-            <img src="/images/KakaoTalk_20250803_144145649_02.jpg" alt="고다니투어 현장 3" loading="lazy">
+          <div class="gallery-item" data-src="/images/gallery-3.webp">
+            <img src="/images/gallery-3-thumb.webp" alt="고다니투어 현장 3" width="500" height="231" loading="lazy" decoding="async">
             <div class="gallery-hover"><span>🔍 크게 보기</span></div>
           </div>
-          <div class="gallery-item" data-src="/images/KakaoTalk_20250803_144145649_03.jpg">
-            <img src="/images/KakaoTalk_20250803_144145649_03.jpg" alt="고다니투어 현장 4" loading="lazy">
+          <div class="gallery-item" data-src="/images/gallery-4.webp">
+            <img src="/images/gallery-4-thumb.webp" alt="고다니투어 현장 4" width="500" height="231" loading="lazy" decoding="async">
             <div class="gallery-hover"><span>🔍 크게 보기</span></div>
           </div>
-          <div class="gallery-item" data-src="/images/KakaoTalk_20250803_144553119.jpg">
-            <img src="/images/KakaoTalk_20250803_144553119.jpg" alt="고다니투어 현장 5" loading="lazy">
+          <div class="gallery-item" data-src="/images/gallery-5.webp">
+            <img src="/images/gallery-5-thumb.webp" alt="고다니투어 현장 5" width="500" height="231" loading="lazy" decoding="async">
             <div class="gallery-hover"><span>🔍 크게 보기</span></div>
           </div>
-          <div class="gallery-item" data-src="/images/KakaoTalk_20260817_000403042_18.jpg">
-            <img src="/images/KakaoTalk_20260817_000403042_18.jpg" alt="고다니투어 현장 6" loading="lazy">
+          <div class="gallery-item" data-src="/images/gallery-6.webp">
+            <img src="/images/gallery-6-thumb.webp" alt="고다니투어 현장 6" width="278" height="500" loading="lazy" decoding="async">
             <div class="gallery-hover"><span>🔍 크게 보기</span></div>
           </div>
         </div>
@@ -764,41 +770,41 @@
       <div class="faq-container">
         <div class="faq-accordion" id="faq-accordion">
           <div class="faq-item active">
-            <button class="faq-question">
+            <button class="faq-question" id="faq-q1" aria-expanded="true" aria-controls="faq-a1">
               <span data-i18n="faq.q1">Q1. 일반 패키지 여행사와 가장 다른 점은 무엇인가요?</span>
               <i class="faq-icon">+</i>
             </button>
-            <div class="faq-answer">
+            <div class="faq-answer" id="faq-a1" role="region" aria-labelledby="faq-q1">
               <p data-i18n="faq.a1">일반 여행사는 손님을 여행지로 배웅하고 외주 가이드에게 위탁합니다. 반면 고다니투어는 기획한 대표가 공항 출국부터 귀국까지 전 일정을 직접 동행하며 인솔, 가이드, VIP의전, 건강케어를 직접 담당합니다.</p>
             </div>
           </div>
 
           <div class="faq-item">
-            <button class="faq-question">
+            <button class="faq-question" id="faq-q2" aria-expanded="false" aria-controls="faq-a2">
               <span data-i18n="faq.q2">Q2. 옵션, 팁, 쇼핑이 정말 추가금액 없이 0원인가요?</span>
               <i class="faq-icon">+</i>
             </button>
-            <div class="faq-answer">
+            <div class="faq-answer" id="faq-a2" role="region" aria-labelledby="faq-q2">
               <p data-i18n="faq.a2">네, 맞습니다! 고다니투어는 출발 전 확정된 결제 금액이 최종 금액입니다. 현지에서의 강제 옵션, 가이드 팁, 의무 쇼핑센터 방문이 일절 없습니다.</p>
             </div>
           </div>
 
           <div class="faq-item">
-            <button class="faq-question">
+            <button class="faq-question" id="faq-q3" aria-expanded="false" aria-controls="faq-a3">
               <span data-i18n="faq.q3">Q3. 건강이 걱정되거나 체력이 약한 여행객도 가능한가요?</span>
               <i class="faq-icon">+</i>
             </button>
-            <div class="faq-answer">
+            <div class="faq-answer" id="faq-a3" role="region" aria-labelledby="faq-q3">
               <p data-i18n="faq.a3">고다니 대표는 중의사 자격을 보유하고 있어 전 일정 손님의 맥과 생체 컨디션을 지속적으로 살펴봅니다. 무리한 일정 대신 몸의 상태에 맞춘 최적의 속도로 안전하게 케어해드립니다.</p>
             </div>
           </div>
 
           <div class="faq-item">
-            <button class="faq-question">
+            <button class="faq-question" id="faq-q4" aria-expanded="false" aria-controls="faq-a4">
               <span data-i18n="faq.q4">Q4. 명문대 탐방 투어는 어떤 아이들에게 적합한가요?</span>
               <i class="faq-icon">+</i>
             </button>
-            <div class="faq-answer">
+            <div class="faq-answer" id="faq-a4" role="region" aria-labelledby="faq-q4">
               <p data-i18n="faq.a4">학원장 출신의 대표가 아이들의 비전과 공부 목적을 깨워주는 동기부여 프로그램입니다. 단순 관광지 관람이 아니라 미래에 대한 자신감과 태도의 변화를 목표로 합니다.</p>
             </div>
           </div>
@@ -919,9 +925,9 @@
   </div>
 
   <!-- Lightbox Modal -->
-  <div class="lightbox-modal" id="lightbox">
-    <span class="lightbox-close" id="lightbox-close">&times;</span>
-    <img class="lightbox-img" id="lightbox-img" src="" alt="확대 이미지">
+  <div class="lightbox-modal" id="lightbox" role="dialog" aria-modal="true" aria-label="사진 확대 보기">
+    <button type="button" class="lightbox-close" id="lightbox-close" aria-label="닫기">&times;</button>
+    <img class="lightbox-img" id="lightbox-img" src="" alt="확대 이미지" width="1200" height="800">
   </div>
 
   <!-- Privacy Policy Modal -->

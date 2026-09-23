@@ -1,33 +1,41 @@
-// GODANI TOUR i18n Engine
+// GODANI TOUR i18n Engine - Optimized & Cached
 import { translations } from './translations.js';
 
 const STORAGE_KEY = 'godani_preferred_lang';
 
 export function getInitialLanguage() {
-  const saved = localStorage.getItem(STORAGE_KEY);
-  if (saved && (saved === 'ko' || saved === 'ja')) {
-    return saved;
+  try {
+    const saved = localStorage.getItem(STORAGE_KEY);
+    if (saved === 'ko' || saved === 'ja') return saved;
+  } catch (e) {
+    // ignore
   }
+
   // Check browser language
   const navLang = (navigator.language || navigator.userLanguage || '').toLowerCase();
-  if (navLang.startsWith('ja')) {
-    return 'ja';
-  }
+  if (navLang.startsWith('ja')) return 'ja';
   return 'ko';
 }
 
 let currentLang = getInitialLanguage();
 
-/**
- * Resolve nested object key path like "hero.stats.stat1_num"
- */
+// Cached DOM references to avoid repeated querySelectorAll traversals
+let cachedElements = null;
+const pathCache = new Map();
+
 function getNestedValue(obj, keyPath) {
   if (!obj || !keyPath) return null;
-  const parts = keyPath.split('.');
+  
+  let parts = pathCache.get(keyPath);
+  if (!parts) {
+    parts = keyPath.split('.');
+    pathCache.set(keyPath, parts);
+  }
+
   let current = obj;
-  for (const part of parts) {
-    if (current && typeof current === 'object' && part in current) {
-      current = current[part];
+  for (let i = 0; i < parts.length; i++) {
+    if (current && typeof current === 'object' && parts[i] in current) {
+      current = current[parts[i]];
     } else {
       return null;
     }
@@ -39,122 +47,161 @@ export function getCurrentLanguage() {
   return currentLang;
 }
 
-export function setLanguage(lang) {
+function initDOMCache() {
+  if (cachedElements) return;
+
+  const i18nText = [];
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    i18nText.push({ el, key: el.getAttribute('data-i18n') });
+  });
+
+  const i18nHtml = [];
+  document.querySelectorAll('[data-i18n-html]').forEach(el => {
+    i18nHtml.push({ el, key: el.getAttribute('data-i18n-html') });
+  });
+
+  const i18nAttrs = [];
+  document.querySelectorAll('[data-i18n-attr]').forEach(el => {
+    const pairs = el.getAttribute('data-i18n-attr').split(',').map(pair => {
+      const [attr, key] = pair.split(':').map(s => s.trim());
+      return { attr, key };
+    }).filter(p => p.attr && p.key);
+    i18nAttrs.push({ el, pairs });
+  });
+
+  cachedElements = {
+    i18nText,
+    i18nHtml,
+    i18nAttrs,
+    langBtns: Array.from(document.querySelectorAll('.lang-btn')),
+    metaDesc: document.querySelector('meta[name="description"]'),
+    ogTitle: document.querySelector('meta[property="og:title"]'),
+    ogDesc: document.querySelector('meta[property="og:description"]'),
+    floatingKakao: document.getElementById('floating-kakao'),
+    floatingLine: document.getElementById('floating-line'),
+    navKakaoSpans: Array.from(document.querySelectorAll('.nav-kakao span'))
+  };
+}
+
+export function setLanguage(lang, forceUpdate = false) {
   if (lang !== 'ko' && lang !== 'ja') return;
+  const isLanguageChanged = lang !== currentLang;
   currentLang = lang;
+
   try {
     localStorage.setItem(STORAGE_KEY, lang);
   } catch (e) {
-    console.warn('localStorage not accessible for language preference', e);
+    // ignore
+  }
+
+  initDOMCache();
+
+  // 1. Update HTML lang attributes
+  document.documentElement.lang = lang;
+  document.documentElement.setAttribute('data-lang', lang);
+
+  // Update switcher buttons UI
+  cachedElements.langBtns.forEach(btn => {
+    const isActive = btn.getAttribute('data-lang') === lang;
+    btn.classList.toggle('active', isActive);
+    btn.setAttribute('aria-pressed', String(isActive));
+  });
+
+  // If initial load and lang is Korean and not forced, static HTML is already in Korean!
+  if (!isLanguageChanged && lang === 'ko' && !forceUpdate) {
+    return;
   }
 
   const dict = translations[lang] || translations.ko;
 
-  // 1. Update HTML lang attribute
-  document.documentElement.lang = lang;
-  document.documentElement.setAttribute('data-lang', lang);
-
   // 2. Update Document Title and Meta Description
   if (dict.meta) {
     if (dict.meta.title) document.title = dict.meta.title;
-    const metaDesc = document.querySelector('meta[name="description"]');
-    if (metaDesc && dict.meta.description) {
-      metaDesc.setAttribute('content', dict.meta.description);
+    if (cachedElements.metaDesc && dict.meta.description) {
+      cachedElements.metaDesc.setAttribute('content', dict.meta.description);
     }
-    const ogTitle = document.querySelector('meta[property="og:title"]');
-    if (ogTitle && dict.meta.title) {
-      ogTitle.setAttribute('content', dict.meta.title);
+    if (cachedElements.ogTitle && dict.meta.title) {
+      cachedElements.ogTitle.setAttribute('content', dict.meta.title);
     }
-    const ogDesc = document.querySelector('meta[property="og:description"]');
-    if (ogDesc && dict.meta.description) {
-      ogDesc.setAttribute('content', dict.meta.description);
+    if (cachedElements.ogDesc && dict.meta.description) {
+      cachedElements.ogDesc.setAttribute('content', dict.meta.description);
     }
   }
 
-  // 3. Update Text Content (data-i18n)
-  document.querySelectorAll('[data-i18n]').forEach(el => {
-    const key = el.getAttribute('data-i18n');
-    const val = getNestedValue(dict, key);
+  // 3. Fast Text Content Update
+  const textLen = cachedElements.i18nText.length;
+  for (let i = 0; i < textLen; i++) {
+    const item = cachedElements.i18nText[i];
+    const val = getNestedValue(dict, item.key);
     if (val !== null && val !== undefined) {
-      el.textContent = val;
+      item.el.textContent = val;
     }
-  });
+  }
 
-  // 4. Update HTML Content (data-i18n-html)
-  document.querySelectorAll('[data-i18n-html]').forEach(el => {
-    const key = el.getAttribute('data-i18n-html');
-    const val = getNestedValue(dict, key);
+  // 4. Fast HTML Content Update
+  const htmlLen = cachedElements.i18nHtml.length;
+  for (let i = 0; i < htmlLen; i++) {
+    const item = cachedElements.i18nHtml[i];
+    const val = getNestedValue(dict, item.key);
     if (val !== null && val !== undefined) {
-      el.innerHTML = val;
+      item.el.innerHTML = val;
     }
-  });
+  }
 
-  // 5. Update Attributes (data-i18n-attr="attr1:key.path,attr2:key.path")
-  document.querySelectorAll('[data-i18n-attr]').forEach(el => {
-    const attrPairs = el.getAttribute('data-i18n-attr').split(',');
-    attrPairs.forEach(pair => {
-      const [attr, key] = pair.split(':').map(s => s.trim());
-      if (attr && key) {
-        const val = getNestedValue(dict, key);
-        if (val !== null && val !== undefined) {
-          el.setAttribute(attr, val);
-        }
+  // 5. Fast Attributes Update
+  const attrLen = cachedElements.i18nAttrs.length;
+  for (let i = 0; i < attrLen; i++) {
+    const item = cachedElements.i18nAttrs[i];
+    for (let j = 0; j < item.pairs.length; j++) {
+      const p = item.pairs[j];
+      const val = getNestedValue(dict, p.key);
+      if (val !== null && val !== undefined) {
+        item.el.setAttribute(p.attr, val);
       }
-    });
-  });
-
-  // 6. Update Language Switcher UI Active State
-  document.querySelectorAll('.lang-btn').forEach(btn => {
-    const btnLang = btn.getAttribute('data-lang');
-    if (btnLang === lang) {
-      btn.classList.add('active');
-      btn.setAttribute('aria-pressed', 'true');
-    } else {
-      btn.classList.remove('active');
-      btn.setAttribute('aria-pressed', 'false');
     }
-  });
+  }
 
-  // 7. Update Consultation buttons (KakaoTalk vs Global/LINE)
-  updateConsultationLinks(lang, dict);
+  // 6. Update Consultation buttons
+  if (dict.nav && dict.nav.consultBtn) {
+    cachedElements.navKakaoSpans.forEach(el => {
+      el.textContent = dict.nav.consultBtn;
+    });
+  }
 
-  // 8. Dispatch Custom Event for external hooks
+  if (dict.floating) {
+    if (cachedElements.floatingKakao && dict.floating.kakaoAria) {
+      cachedElements.floatingKakao.setAttribute('aria-label', dict.floating.kakaoAria);
+    }
+    if (cachedElements.floatingLine && dict.floating.lineAria) {
+      cachedElements.floatingLine.setAttribute('aria-label', dict.floating.lineAria);
+    }
+  }
+
+  // 7. Dispatch Event for external hooks
   window.dispatchEvent(new CustomEvent('godani-lang-changed', {
     detail: { lang, dict }
   }));
 }
 
-function updateConsultationLinks(lang, dict) {
-  document.querySelectorAll('.nav-kakao span').forEach(el => {
-    el.textContent = dict.nav.consultBtn;
-  });
-
-  const floatingKakao = document.getElementById('floating-kakao');
-  if (floatingKakao && dict.floating) {
-    floatingKakao.setAttribute('aria-label', dict.floating.kakaoAria);
-  }
-
-  const floatingLine = document.getElementById('floating-line');
-  if (floatingLine && dict.floating) {
-    floatingLine.setAttribute('aria-label', dict.floating.lineAria);
-  }
-}
-
 /**
- * Initialize i18n system and bind click handlers
+ * Initialize i18n system with Event Delegation on switcher container
  */
 export function initI18n() {
-  // Bind click handlers on language buttons
-  document.querySelectorAll('.lang-btn').forEach(btn => {
-    btn.addEventListener('click', (e) => {
+  initDOMCache();
+
+  const switcher = document.getElementById('lang-switcher');
+  if (switcher) {
+    switcher.addEventListener('click', (e) => {
+      const btn = e.target.closest('.lang-btn');
+      if (!btn) return;
       e.preventDefault();
       const targetLang = btn.getAttribute('data-lang');
       if (targetLang && targetLang !== currentLang) {
-        setLanguage(targetLang);
+        setLanguage(targetLang, true);
       }
     });
-  });
+  }
 
   // Apply initial language
-  setLanguage(currentLang);
+  setLanguage(currentLang, currentLang !== 'ko');
 }

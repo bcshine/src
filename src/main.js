@@ -13,10 +13,8 @@ document.addEventListener('DOMContentLoaded', () => {
   let ticking = false;
 
   const handleScroll = () => {
-    if (window.scrollY > 40) {
-      if (!navbar.classList.contains('scrolled')) navbar.classList.add('scrolled');
-    } else {
-      if (navbar.classList.contains('scrolled')) navbar.classList.remove('scrolled');
+    if (navbar) {
+      navbar.classList.toggle('scrolled', window.scrollY > 40);
     }
     ticking = false;
   };
@@ -35,13 +33,12 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     // Close mobile nav when clicking a link
-    navLinks.querySelectorAll('.nav-link').forEach(link => {
-      link.addEventListener('click', () => {
-        if (navLinks.classList.contains('active')) {
-          navLinks.classList.remove('active');
-          mobileToggle.setAttribute('aria-expanded', 'false');
-        }
-      });
+    navLinks.addEventListener('click', (e) => {
+      const link = e.target.closest('.nav-link');
+      if (link && navLinks.classList.contains('active')) {
+        navLinks.classList.remove('active');
+        mobileToggle.setAttribute('aria-expanded', 'false');
+      }
     });
 
     // Close mobile nav when clicking outside
@@ -58,7 +55,7 @@ document.addEventListener('DOMContentLoaded', () => {
   // =========================================================================
   const animatedNumbers = document.querySelectorAll('.stat-number[data-target], .pnum');
   
-  if ('IntersectionObserver' in window) {
+  if ('IntersectionObserver' in window && animatedNumbers.length > 0) {
     const numberObserver = new IntersectionObserver((entries, observer) => {
       entries.forEach(entry => {
         if (entry.isIntersecting) {
@@ -67,7 +64,6 @@ document.addEventListener('DOMContentLoaded', () => {
           if (rawTarget) {
             const target = parseInt(rawTarget, 10);
             if (!isNaN(target)) {
-              let start = 0;
               const duration = 1200;
               const startTime = performance.now();
               const suffix = el.textContent.replace(/[0-9]/g, '');
@@ -75,7 +71,7 @@ document.addEventListener('DOMContentLoaded', () => {
               const updateCount = (currentTime) => {
                 const elapsed = currentTime - startTime;
                 const progress = Math.min(elapsed / duration, 1);
-                // Ease out expo
+                // Ease out exponential curve for smooth deceleration
                 const easeProgress = progress === 1 ? 1 : 1 - Math.pow(2, -10 * progress);
                 const current = Math.floor(easeProgress * target);
                 el.textContent = current + suffix;
@@ -98,11 +94,13 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   // =========================================================================
-  // 3. Representative Hero Visual Showcase Slider
+  // 3. Representative Hero Visual Showcase Slider (Optimized with Visibility API)
   // =========================================================================
-  const showcaseSlides = document.querySelectorAll('#showcase-slides .showcase-slide');
-  const showcaseDots = document.querySelectorAll('#showcase-dots .dot');
-  const showcaseChips = document.querySelectorAll('#showcase-chips .chip-btn');
+  const showcaseSlides = Array.from(document.querySelectorAll('#showcase-slides .showcase-slide'));
+  const dotsContainer = document.getElementById('showcase-dots');
+  const chipsContainer = document.getElementById('showcase-chips');
+  const showcaseDots = dotsContainer ? Array.from(dotsContainer.querySelectorAll('.dot')) : [];
+  const showcaseChips = chipsContainer ? Array.from(chipsContainer.querySelectorAll('.chip-btn')) : [];
   const prevBtn = document.getElementById('showcase-prev');
   const nextBtn = document.getElementById('showcase-next');
   const showcaseCard = document.getElementById('hero-showcase');
@@ -139,7 +137,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
   function startShowcaseAutoplay() {
     stopShowcaseAutoplay();
-    showcaseInterval = setInterval(nextSlide, 5000);
+    if (totalSlides > 1) {
+      showcaseInterval = setInterval(nextSlide, 5000);
+    }
   }
 
   function stopShowcaseAutoplay() {
@@ -169,53 +169,80 @@ document.addEventListener('DOMContentLoaded', () => {
       });
     }
 
-    showcaseDots.forEach((dot, idx) => {
-      dot.addEventListener('click', (e) => {
+    // Event Delegation for Dots
+    if (dotsContainer) {
+      dotsContainer.addEventListener('click', (e) => {
+        const dot = e.target.closest('.dot');
+        if (!dot) return;
         e.stopPropagation();
-        goToSlide(idx);
-        startShowcaseAutoplay();
+        const idx = parseInt(dot.getAttribute('data-index'), 10);
+        if (!isNaN(idx)) {
+          goToSlide(idx);
+          startShowcaseAutoplay();
+        }
       });
-    });
+    }
 
-    showcaseChips.forEach((chip, idx) => {
-      chip.addEventListener('click', (e) => {
+    // Event Delegation for Chips
+    if (chipsContainer) {
+      chipsContainer.addEventListener('click', (e) => {
+        const chip = e.target.closest('.chip-btn');
+        if (!chip) return;
         e.stopPropagation();
-        goToSlide(idx);
-        startShowcaseAutoplay();
+        const idx = parseInt(chip.getAttribute('data-slide'), 10);
+        if (!isNaN(idx)) {
+          goToSlide(idx);
+          startShowcaseAutoplay();
+        }
       });
-    });
+    }
 
+    // Hover pause/resume on desktop
     if (showcaseCard) {
       showcaseCard.addEventListener('mouseenter', stopShowcaseAutoplay, { passive: true });
       showcaseCard.addEventListener('mouseleave', startShowcaseAutoplay, { passive: true });
     }
+
+    // Page Visibility API to save battery/CPU when tab is inactive
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) {
+        stopShowcaseAutoplay();
+      } else {
+        startShowcaseAutoplay();
+      }
+    });
   }
 
   // =========================================================================
-  // 4. 5 Tour Lineup Tab Switching
+  // 4. 5 Tour Lineup Tab Switching (Event Delegation + Accessibility)
   // =========================================================================
-  const tabBtns = document.querySelectorAll('#lineup-tabs .tab-btn');
-  const tabContents = document.querySelectorAll('.lineup-content-wrapper .tab-content');
+  const lineupTabs = document.getElementById('lineup-tabs');
+  const tabContents = Array.from(document.querySelectorAll('.lineup-content-wrapper .tab-content'));
 
-  tabBtns.forEach(btn => {
-    btn.addEventListener('click', () => {
+  if (lineupTabs) {
+    const tabBtns = Array.from(lineupTabs.querySelectorAll('.tab-btn'));
+
+    lineupTabs.addEventListener('click', (e) => {
+      const btn = e.target.closest('.tab-btn');
+      if (!btn) return;
       const targetTab = btn.getAttribute('data-tab');
 
-      tabBtns.forEach(b => b.classList.remove('active'));
-      tabContents.forEach(c => c.classList.remove('active'));
+      tabBtns.forEach(b => {
+        const isTarget = (b === btn);
+        b.classList.toggle('active', isTarget);
+        b.setAttribute('aria-selected', String(isTarget));
+      });
 
-      btn.classList.add('active');
-      const activeContent = document.getElementById(targetTab);
-      if (activeContent) {
-        activeContent.classList.add('active');
-      }
+      tabContents.forEach(c => {
+        c.classList.toggle('active', c.id === targetTab);
+      });
     });
-  });
+  }
 
   // =========================================================================
-  // 5. Gallery Lightbox Modal
+  // 5. Gallery Lightbox Modal (Event Delegation + Accessibility)
   // =========================================================================
-  const galleryItems = document.querySelectorAll('.gallery-item');
+  const galleryGrid = document.getElementById('gallery-grid');
   const lightbox = document.getElementById('lightbox');
   const lightboxImg = document.getElementById('lightbox-img');
   const lightboxClose = document.getElementById('lightbox-close');
@@ -229,18 +256,22 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   function closeLightbox() {
-    if (lightbox) {
+    if (lightbox && lightbox.classList.contains('active')) {
       lightbox.classList.remove('active');
-      document.body.style.overflow = '';
+      if (!policyModals.some(m => m.classList.contains('active'))) {
+        document.body.style.overflow = '';
+      }
     }
   }
 
-  galleryItems.forEach(item => {
-    item.addEventListener('click', () => {
+  if (galleryGrid) {
+    galleryGrid.addEventListener('click', (e) => {
+      const item = e.target.closest('.gallery-item');
+      if (!item) return;
       const imgSrc = item.getAttribute('data-src');
       if (imgSrc) openLightbox(imgSrc);
     });
-  });
+  }
 
   if (lightboxClose) {
     lightboxClose.addEventListener('click', closeLightbox);
@@ -253,29 +284,31 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   // =========================================================================
-  // 6. FAQ Accordion Toggle
+  // 6. FAQ Accordion (Event Delegation + Accessibility)
   // =========================================================================
-  const faqItems = document.querySelectorAll('.faq-item');
+  const faqAccordion = document.getElementById('faq-accordion');
 
-  faqItems.forEach(item => {
-    const questionBtn = item.querySelector('.faq-question');
-    if (questionBtn) {
-      questionBtn.addEventListener('click', () => {
-        const isActive = item.classList.contains('active');
-        
-        faqItems.forEach(i => {
-          i.classList.remove('active');
-          const btn = i.querySelector('.faq-question');
-          if (btn) btn.setAttribute('aria-expanded', 'false');
-        });
+  if (faqAccordion) {
+    faqAccordion.addEventListener('click', (e) => {
+      const questionBtn = e.target.closest('.faq-question');
+      if (!questionBtn) return;
+      const item = questionBtn.closest('.faq-item');
+      if (!item) return;
 
-        if (!isActive) {
-          item.classList.add('active');
-          questionBtn.setAttribute('aria-expanded', 'true');
-        }
+      const isCurrentlyActive = item.classList.contains('active');
+
+      faqAccordion.querySelectorAll('.faq-item').forEach(i => {
+        i.classList.remove('active');
+        const btn = i.querySelector('.faq-question');
+        if (btn) btn.setAttribute('aria-expanded', 'false');
       });
-    }
-  });
+
+      if (!isCurrentlyActive) {
+        item.classList.add('active');
+        questionBtn.setAttribute('aria-expanded', 'true');
+      }
+    });
+  }
 
   // =========================================================================
   // 7. Policy & Terms Modals (개인정보처리방침 / 이용약관)
@@ -318,13 +351,8 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   policyModals.forEach(modal => {
-    const closeBtns = modal.querySelectorAll('.policy-modal-close, .policy-close-btn');
-    closeBtns.forEach(btn => {
-      btn.addEventListener('click', () => closePolicyModal(modal));
-    });
-
     modal.addEventListener('click', (e) => {
-      if (e.target === modal) {
+      if (e.target === modal || e.target.closest('.policy-modal-close, .policy-close-btn')) {
         closePolicyModal(modal);
       }
     });

@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <defs>
+    <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fcd34d"/>
+      <stop offset="50%" stop-color="#d4af37"/>
+      <stop offset="100%" stop-color="#b48e24"/>
+    </linearGradient>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0f2744"/>
+      <stop offset="100%" stop-color="#071526"/>
+    </linearGradient>
+  </defs>
+  <!-- Background Rounded Square -->
+  <rect width="64" height="64" rx="14" fill="url(#bgGrad)"/>
+  <rect x="1.5" y="1.5" width="61" height="61" rx="12.5" fill="none" stroke="url(#goldGrad)" stroke-width="1.5" opacity="0.6"/>
+  
+  <!-- Stylized G Monogram + Crown Accent -->
+  <!-- Crown atop G -->
+  <path d="M22 20 L26 24 L32 17 L38 24 L42 20 L40 27 L24 27 Z" fill="url(#goldGrad)"/>
+  
+  <!-- Bold Elegant G -->
+  <path d="M42 33 C41 29 37.5 27 32 27 C24.5 27 19.5 32 19.5 39.5 C19.5 47 24.5 52 32.5 52 C39 52 42.5 48 43 42.5 L32 42.5 L32 37.5 L48 37.5 C48.5 45 43 56 32 56 C21 56 14.5 48.5 14.5 39.5 C14.5 30.5 21 23 32 23 C38.5 23 43.5 26.5 45.5 31 Z" fill="url(#goldGrad)"/>
+</svg>
