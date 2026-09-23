@@ -255,8 +255,10 @@ export const translations = {
       confirm_btn: "확인"
     },
     floating: {
-      text: "카톡 1:1 상담",
-      aria: "카카오톡 1:1 상담하기"
+      kakaoText: "카톡 1:1 상담",
+      lineText: "LINE 1:1 상담",
+      kakaoAria: "카카오톡 1:1 상담하기",
+      lineAria: "라인(LINE) 1:1 상담하기"
     }
   },
 
@@ -513,8 +515,10 @@ export const translations = {
       confirm_btn: "確認"
     },
     floating: {
-      text: "1:1 お問い合わせ",
-      aria: "1:1 お問い合わせ窓口を開く"
+      kakaoText: "カカオトーク相談",
+      lineText: "LINE 1:1 相談",
+      kakaoAria: "カカオトークで相談する",
+      lineAria: "LINE公式アカウントで相談する"
     }
   }
 };

@@ -125,33 +125,18 @@ export function setLanguage(lang) {
 }
 
 function updateConsultationLinks(lang, dict) {
-  const kakaoSvgs = document.querySelectorAll('.kakao-svg');
-  const kakaoButtons = document.querySelectorAll('.btn-kakao, .nav-kakao, .floating-kakao-btn');
-  
-  if (lang === 'ja') {
-    // Japanese consultation adjustments
-    document.querySelectorAll('.nav-kakao span').forEach(el => {
-      el.textContent = dict.nav.consultBtn;
-    });
-    document.querySelectorAll('.floating-kakao-text').forEach(el => {
-      el.textContent = dict.floating.text;
-    });
-    const floatingBtn = document.getElementById('floating-kakao');
-    if (floatingBtn) {
-      floatingBtn.setAttribute('aria-label', dict.floating.aria);
-    }
-  } else {
-    // Korean consultation adjustments
-    document.querySelectorAll('.nav-kakao span').forEach(el => {
-      el.textContent = dict.nav.consultBtn;
-    });
-    document.querySelectorAll('.floating-kakao-text').forEach(el => {
-      el.textContent = dict.floating.text;
-    });
-    const floatingBtn = document.getElementById('floating-kakao');
-    if (floatingBtn) {
-      floatingBtn.setAttribute('aria-label', dict.floating.aria);
-    }
+  document.querySelectorAll('.nav-kakao span').forEach(el => {
+    el.textContent = dict.nav.consultBtn;
+  });
+
+  const floatingKakao = document.getElementById('floating-kakao');
+  if (floatingKakao && dict.floating) {
+    floatingKakao.setAttribute('aria-label', dict.floating.kakaoAria);
+  }
+
+  const floatingLine = document.getElementById('floating-line');
+  if (floatingLine && dict.floating) {
+    floatingLine.setAttribute('aria-label', dict.floating.lineAria);
   }
 }
 
