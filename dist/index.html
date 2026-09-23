@@ -16,7 +16,7 @@
   <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800;900&family=Noto+Sans+KR:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800;900&family=Noto+Sans+JP:wght@400;500;600;700;800&family=Noto+Sans+KR:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
 
   <!-- Schema.org Structured Data (JSON-LD) for Search Engines -->
   <script type="application/ld+json">
@@ -53,8 +53,8 @@
   }
   </script>
 
-  <script type="module" crossorigin src="/assets/index-Da3Ay0DD.js"></script>
-  <link rel="stylesheet" crossorigin href="/assets/index-B26sVXAt.css">
+  <script type="module" crossorigin src="/assets/index-vwiR1h7D.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/index-K8fQ2KMp.css">
 </head>
 <body>
 
@@ -63,29 +63,42 @@
     <div class="container nav-container">
       <a href="#" class="brand-logo" id="brand-logo">
         <span class="logo-accent">GODANI</span> TOUR
-        <span class="logo-sub">고다니투어</span>
+        <span class="logo-sub" data-i18n="nav.brandSub">고다니투어</span>
       </a>
 
       <nav class="nav-links" id="nav-links">
-        <a href="#essence" class="nav-link">브랜드 철학</a>
-        <a href="#contrast" class="nav-link">차별점 (3無)</a>
-        <a href="#lineup" class="nav-link">5대 라인업</a>
-        <a href="#founder" class="nav-link">대표 소개</a>
-        <a href="#proof" class="nav-link">신뢰 증거</a>
-        <a href="#faq" class="nav-link">자주 묻는 질문</a>
+        <a href="#essence" class="nav-link" data-i18n="nav.essence">브랜드 철학</a>
+        <a href="#contrast" class="nav-link" data-i18n="nav.contrast">차별점 (3無)</a>
+        <a href="#lineup" class="nav-link" data-i18n="nav.lineup">5대 라인업</a>
+        <a href="#founder" class="nav-link" data-i18n="nav.founder">대표 소개</a>
+        <a href="#proof" class="nav-link" data-i18n="nav.proof">신뢰 증거</a>
+        <a href="#faq" class="nav-link" data-i18n="nav.faq">자주 묻는 질문</a>
         <a href="https://pf.kakao.com/_xfxbkxaX/chat" target="_blank" rel="noopener noreferrer" class="nav-link nav-kakao">
           <svg class="kakao-svg" viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
             <path d="M12 3C6.477 3 2 6.477 2 10.771c0 2.766 1.848 5.19 4.636 6.545-.2.748-.737 2.723-.847 3.153-.133.525.192.518.406.377.168-.112 2.658-1.815 3.738-2.553.673.094 1.364.143 2.067.143 5.523 0 10-3.477 10-7.771C22 6.477 17.523 3 12 3z"/>
           </svg>
-          <span>카톡 1:1 상담</span>
+          <span data-i18n="nav.consultBtn">카톡 1:1 상담</span>
         </a>
       </nav>
 
-      <button class="mobile-nav-toggle" id="mobile-toggle" aria-label="메뉴 열기">
-        <span></span>
-        <span></span>
-        <span></span>
-      </button>
+      <div class="nav-actions">
+        <!-- Language Switcher -->
+        <div class="lang-switcher" id="lang-switcher" role="group" aria-label="언어 선택 / 言語選択">
+          <button type="button" class="lang-btn active" data-lang="ko" aria-label="한국어" aria-pressed="true">
+            <span class="lang-text">KR</span>
+          </button>
+          <span class="lang-divider">/</span>
+          <button type="button" class="lang-btn" data-lang="ja" aria-label="日本語" aria-pressed="false">
+            <span class="lang-text">JP</span>
+          </button>
+        </div>
+
+        <button class="mobile-nav-toggle" id="mobile-toggle" aria-label="메뉴 열기">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
     </div>
   </header>
 
@@ -103,11 +116,11 @@
         
         <!-- Left: Hero Text & Value Proposition -->
         <div class="hero-text-col">
-          <h1 class="hero-title">
+          <h1 class="hero-title" data-i18n-html="hero.title">
             고다니투어는 <br class="mobile-break"><span class="highlight-gold">대표가 함께</span> 떠납니다.
           </h1>
 
-          <p class="hero-description">
+          <p class="hero-description" data-i18n-html="hero.description">
             63개국 탐방, 600회 비행 노하우<br>
             기획, 인솔, 맞춤 가이드, 건강케어까지<br>
             경험이 다른 여행.
@@ -115,34 +128,34 @@
 
           <div class="hero-actions">
             <a href="#lineup" class="btn btn-primary btn-lg">
-              <span>5대 목적 여행 둘러보기</span>
+              <span data-i18n="hero.btnLineup">5대 목적 여행 둘러보기</span>
               <span class="btn-arrow">→</span>
             </a>
             <a href="https://pf.kakao.com/_xfxbkxaX/chat" target="_blank" rel="noopener noreferrer" class="btn btn-kakao btn-lg">
               <svg class="kakao-svg" viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
                 <path d="M12 3C6.477 3 2 6.477 2 10.771c0 2.766 1.848 5.19 4.636 6.545-.2.748-.737 2.723-.847 3.153-.133.525.192.518.406.377.168-.112 2.658-1.815 3.738-2.553.673.094 1.364.143 2.067.143 5.523 0 10-3.477 10-7.771C22 6.477 17.523 3 12 3z"/>
               </svg>
-              <span>카톡 1:1 상담</span>
+              <span data-i18n="hero.btnConsult">카톡 1:1 상담</span>
             </a>
           </div>
 
           <!-- Quick Trust Counters -->
           <div class="hero-stats-grid">
             <div class="stat-card">
-              <div class="stat-number" data-target="63">63개국</div>
-              <div class="stat-label">직접 밟은 탐방국</div>
+              <div class="stat-number" data-target="63" data-i18n="hero.stat1_num">63개국</div>
+              <div class="stat-label" data-i18n="hero.stat1_lbl">직접 밟은 탐방국</div>
             </div>
             <div class="stat-card">
-              <div class="stat-number" data-target="600">600회+</div>
-              <div class="stat-label">누적 비행 횟수</div>
+              <div class="stat-number" data-target="600" data-i18n="hero.stat2_num">600회+</div>
+              <div class="stat-label" data-i18n="hero.stat2_lbl">누적 비행 횟수</div>
             </div>
             <div class="stat-card">
-              <div class="stat-number" data-target="9">9개국</div>
-              <div class="stat-label">10회 이상 방문</div>
+              <div class="stat-number" data-target="9" data-i18n="hero.stat3_num">9개국</div>
+              <div class="stat-label" data-i18n="hero.stat3_lbl">10회 이상 방문</div>
             </div>
             <div class="stat-card">
-              <div class="stat-number">100%</div>
-              <div class="stat-label">대표 직접 수행</div>
+              <div class="stat-number" data-i18n="hero.stat4_num">100%</div>
+              <div class="stat-label" data-i18n="hero.stat4_lbl">대표 직접 수행</div>
             </div>
           </div>
         </div>
@@ -155,16 +168,16 @@
             <div class="floating-badge badge-top-right">
               <div class="floating-badge-icon">👑</div>
               <div class="floating-badge-content">
-                <strong>대표가 직접 챙깁니다.</strong>
-                <span>기획·인솔·맞춤가이드·건강케어 100%</span>
+                <strong data-i18n="showcase.badge1_title">대표가 직접 챙깁니다.</strong>
+                <span data-i18n="showcase.badge1_desc">기획·인솔·맞춤가이드·건강케어 100%</span>
               </div>
             </div>
 
             <div class="floating-badge badge-bottom-left">
               <div class="floating-badge-icon">🛡️</div>
               <div class="floating-badge-content">
-                <strong>ZERO 3無 약속</strong>
-                <span>출발 전 금액이 최종 금액</span>
+                <strong data-i18n="showcase.badge2_title">ZERO 3無 약속</strong>
+                <span data-i18n="showcase.badge2_desc">출발 전 금액이 최종 금액</span>
               </div>
             </div>
 
@@ -175,9 +188,9 @@
                 <div class="showcase-slide active" data-index="0">
                   <img src="/images/hh1.jpg.jpg" alt="고다니투어 대표 직접 동행 시그니처 투어" class="showcase-img">
                   <div class="slide-overlay">
-                    <div class="slide-tag">✈️ SIGNATURE DIRECT ESCORT</div>
-                    <h3 class="slide-title">사흘에 한 번 비행기 타는 대표의 직접 인솔</h3>
-                    <p class="slide-desc">공항 출국장부터 귀국장까지 한순간도 외주 없이 함께합니다.</p>
+                    <div class="slide-tag" data-i18n="showcase.slide1_tag">✈️ SIGNATURE DIRECT ESCORT</div>
+                    <h3 class="slide-title" data-i18n="showcase.slide1_title">사흘에 한 번 비행기 타는 대표의 직접 인솔</h3>
+                    <p class="slide-desc" data-i18n="showcase.slide1_desc">공항 출국장부터 귀국장까지 한순간도 외주 없이 함께합니다.</p>
                   </div>
                 </div>
 
@@ -185,9 +198,9 @@
                 <div class="showcase-slide" data-index="1">
                   <img src="/images/pp1.jpg.jpg" alt="명문대 기업 탐방 투어" class="showcase-img">
                   <div class="slide-overlay">
-                    <div class="slide-tag">🎓 GLOBAL VISION & MOTIVATION</div>
-                    <h3 class="slide-title">아이들의 눈빛과 미래를 바꾸는 명문대 탐방</h3>
-                    <p class="slide-desc">학원장 경력 대표의 1:1 라이프 멘토링과 비전 설계.</p>
+                    <div class="slide-tag" data-i18n="showcase.slide2_tag">🎓 GLOBAL VISION & MOTIVATION</div>
+                    <h3 class="slide-title" data-i18n="showcase.slide2_title">아이들의 눈빛과 미래를 바꾸는 명문대 탐방</h3>
+                    <p class="slide-desc" data-i18n="showcase.slide2_desc">학원장 경력 대표의 1:1 라이프 멘토링과 비전 설계.</p>
                   </div>
                 </div>
 
@@ -195,9 +208,9 @@
                 <div class="showcase-slide" data-index="2">
                   <img src="/images/pp2.jpg.jpg" alt="메디컬 뷰티 투어" class="showcase-img">
                   <div class="slide-overlay">
-                    <div class="slide-tag">🩺 MEDICAL & WELLNESS CARE</div>
-                    <h3 class="slide-title">중의사 자격 대표의 건강 케어 & 안티에이징</h3>
-                    <p class="slide-desc">전 일정 맥과 컨디션을 살피는 안전한 프리미엄 스파.</p>
+                    <div class="slide-tag" data-i18n="showcase.slide3_tag">🩺 MEDICAL & WELLNESS CARE</div>
+                    <h3 class="slide-title" data-i18n="showcase.slide3_title">중의사 자격 대표의 건강 케어 & 안티에이징</h3>
+                    <p class="slide-desc" data-i18n="showcase.slide3_desc">전 일정 맥과 컨디션을 살피는 안전한 프리미엄 스파.</p>
                   </div>
                 </div>
 
@@ -205,9 +218,9 @@
                 <div class="showcase-slide" data-index="3">
                   <img src="/images/pp4.jpg.jpg" alt="프라이빗 럭셔리 투어" class="showcase-img">
                   <div class="slide-overlay">
-                    <div class="slide-tag">👑 PRIVATE LUXURY BESPOKE</div>
-                    <h3 class="slide-title">단 한 팀만을 위한 100% 맞춤형 VIP 비스포크</h3>
-                    <p class="slide-desc">VIP 전용 의전 차량 & 비공개 시크릿 코스.</p>
+                    <div class="slide-tag" data-i18n="showcase.slide4_tag">👑 PRIVATE LUXURY BESPOKE</div>
+                    <h3 class="slide-title" data-i18n="showcase.slide4_title">단 한 팀만을 위한 100% 맞춤형 VIP 비스포크</h3>
+                    <p class="slide-desc" data-i18n="showcase.slide4_desc">VIP 전용 의전 차량 & 비공개 시크릿 코스.</p>
                   </div>
                 </div>
 
@@ -215,9 +228,9 @@
                 <div class="showcase-slide" data-index="4">
                   <img src="/images/pp5.jpg.jpg" alt="미식 웰니스 힐링 투어" class="showcase-img">
                   <div class="slide-overlay">
-                    <div class="slide-tag">🍃 GOURMET & HEALING JOURNEY</div>
-                    <h3 class="slide-title">10회 이상 찾은 9개국 숨은 로컬 미식</h3>
-                    <p class="slide-desc">속 편안한 웰니스 식재료와 온전한 휴식의 정수.</p>
+                    <div class="slide-tag" data-i18n="showcase.slide5_tag">🍃 GOURMET & HEALING JOURNEY</div>
+                    <h3 class="slide-title" data-i18n="showcase.slide5_title">10회 이상 찾은 9개국 숨은 로컬 미식</h3>
+                    <p class="slide-desc" data-i18n="showcase.slide5_desc">속 편안한 웰니스 식재료와 온전한 휴식의 정수.</p>
                   </div>
                 </div>
               </div>
@@ -240,23 +253,23 @@
             <div class="showcase-chips" id="showcase-chips">
               <button class="chip-btn active" data-slide="0">
                 <span class="chip-icon">✈️</span>
-                <span class="chip-text">대표 동행</span>
+                <span class="chip-text" data-i18n="showcase.chip0">대표 동행</span>
               </button>
               <button class="chip-btn" data-slide="1">
                 <span class="chip-icon">🎓</span>
-                <span class="chip-text">명문대 탐방</span>
+                <span class="chip-text" data-i18n="showcase.chip1">명문대 탐방</span>
               </button>
               <button class="chip-btn" data-slide="2">
                 <span class="chip-icon">🩺</span>
-                <span class="chip-text">메디컬 뷰티</span>
+                <span class="chip-text" data-i18n="showcase.chip2">메디컬 뷰티</span>
               </button>
               <button class="chip-btn" data-slide="3">
                 <span class="chip-icon">👑</span>
-                <span class="chip-text">프라이빗 럭셔리</span>
+                <span class="chip-text" data-i18n="showcase.chip3">프라이빗 럭셔리</span>
               </button>
               <button class="chip-btn" data-slide="4">
                 <span class="chip-icon">🍃</span>
-                <span class="chip-text">미식 웰니스</span>
+                <span class="chip-text" data-i18n="showcase.chip4">미식 웰니스</span>
               </button>
             </div>
 
@@ -271,10 +284,10 @@
   <section class="section essence-section" id="essence">
     <div class="container">
       <div class="section-header text-center">
-        <span class="section-subtitle">BRAND ESSENCE</span>
-        <h2 class="section-title">여행에 대한 모든 것, <span class="highlight-gold">즉문즉답</span></h2>
+        <span class="section-subtitle" data-i18n="essence.subtitle">BRAND ESSENCE</span>
+        <h2 class="section-title" data-i18n-html="essence.title">여행에 대한 모든 것, <span class="highlight-gold">즉문즉답</span></h2>
         <div class="title-line"></div>
-        <p class="section-desc">
+        <p class="section-desc" data-i18n-html="essence.desc">
           "어디를 갈까?"가 아닌 "왜 떠나는가?"가 먼저입니다.<br>
           고다니투어는 목적이 선명한 여정을 만들어 손님과 끝까지 함께합니다.
         </p>
@@ -283,21 +296,21 @@
       <div class="essence-grid">
         <div class="essence-card">
           <div class="card-icon">🎯</div>
-          <h3>목적이 먼저 있는 여행</h3>
-          <p>단순 관광지 순회가 아닌 명문대 동기부여, 메디컬 웰니스, K-Culture, 프라이빗 휴식 등 명확한 테마를 완성합니다.</p>
+          <h3 data-i18n="essence.card1_title">목적이 먼저 있는 여행</h3>
+          <p data-i18n="essence.card1_desc">단순 관광지 순회가 아닌 명문대 동기부여, 메디컬 웰니스, K-Culture, 프라이빗 휴식 등 명확한 테마를 완성합니다.</p>
         </div>
 
         <div class="essence-card featured-gold">
-          <div class="card-badge">CORE VALUE</div>
+          <div class="card-badge" data-i18n="essence.card2_badge">CORE VALUE</div>
           <div class="card-icon">🤝</div>
-          <h3>공항부터 귀국까지 대표 동행</h3>
-          <p>여행을 '보내는' 것에 그치지 않고, 기획한 대표가 공항 출국장부터 입국장까지 손님의 곁에서 전 과정을 인솔합니다.</p>
+          <h3 data-i18n="essence.card2_title">공항부터 귀국까지 대표 동행</h3>
+          <p data-i18n="essence.card2_desc">여행을 '보내는' 것에 그치지 않고, 기획한 대표가 공항 출국장부터 입국장까지 손님의 곁에서 전 과정을 인솔합니다.</p>
         </div>
 
         <div class="essence-card">
           <div class="card-icon">💬</div>
-          <h3>현장 즉문즉답 밀착 소통</h3>
-          <p>"알아보고 말씀드리겠습니다"는 없습니다. 63개국 경험으로 현장에서 물으시는 즉시 명확하게 답합니다.</p>
+          <h3 data-i18n="essence.card3_title">현장 즉문즉답 밀착 소통</h3>
+          <p data-i18n="essence.card3_desc">"알아보고 말씀드리겠습니다"는 없습니다. 63개국 경험으로 현장에서 물으시는 즉시 명확하게 답합니다.</p>
         </div>
       </div>
     </div>
@@ -307,52 +320,52 @@
   <section class="section contrast-section" id="contrast">
     <div class="container">
       <div class="section-header text-center">
-        <span class="section-subtitle">WHY GODANI TOUR?</span>
-        <h2 class="section-title">일반 여행사 vs <span class="highlight-gold">고다니투어</span></h2>
+        <span class="section-subtitle" data-i18n="contrast.subtitle">WHY GODANI TOUR?</span>
+        <h2 class="section-title" data-i18n-html="contrast.title">일반 여행사 vs <span class="highlight-gold">고다니투어</span></h2>
         <div class="title-line"></div>
-        <p class="section-desc">수익보다 책임을, 옵션보다 본질을 선택하는 고다니투어만의 단호한 기준입니다.</p>
+        <p class="section-desc" data-i18n="contrast.desc">수익보다 책임을, 옵션보다 본질을 선택하는 고다니투어만의 단호한 기준입니다.</p>
       </div>
 
       <!-- Interactive Comparison Table -->
       <div class="text-center">
-        <div class="table-scroll-hint">👉 좌우로 스크롤하여 상세 비교를 확인하세요</div>
+        <div class="table-scroll-hint" data-i18n="contrast.hint">👉 좌우로 스크롤하여 상세 비교를 확인하세요</div>
       </div>
       <div class="table-responsive glass-panel">
         <table class="comparison-table">
           <thead>
             <tr>
-              <th class="col-category">비교 항목</th>
-              <th class="col-standard">일반 여행사</th>
+              <th class="col-category" data-i18n="contrast.th_item">비교 항목</th>
+              <th class="col-standard" data-i18n="contrast.th_std">일반 여행사</th>
               <th class="col-godani highlighted-col">
-                <div class="godani-header-badge">고다니투어 (GODANI)</div>
+                <div class="godani-header-badge" data-i18n="contrast.th_godani">고다니투어 (GODANI)</div>
               </th>
             </tr>
           </thead>
           <tbody>
             <tr>
-              <td class="col-category"><strong>파는 것</strong></td>
-              <td class="col-standard">단순 관광 일정표 (패키지)</td>
-              <td class="col-godani highlight-cell"><strong>목적이 선명한 여정 & 진정한 동행</strong></td>
+              <td class="col-category"><strong data-i18n="contrast.r1_cat">파는 것</strong></td>
+              <td class="col-standard" data-i18n="contrast.r1_std">단순 관광 일정표 (패키지)</td>
+              <td class="col-godani highlight-cell"><strong data-i18n="contrast.r1_godani">목적이 선명한 여정 & 진정한 동행</strong></td>
             </tr>
             <tr>
-              <td class="col-category"><strong>현장에 있는 사람</strong></td>
-              <td class="col-standard">하청 현지 가이드 (외주)</td>
-              <td class="col-godani highlight-cell"><strong>기획한 대표 본인 전일정 인솔</strong></td>
+              <td class="col-category"><strong data-i18n="contrast.r2_cat">현장에 있는 사람</strong></td>
+              <td class="col-standard" data-i18n="contrast.r2_std">하청 현지 가이드 (외주)</td>
+              <td class="col-godani highlight-cell"><strong data-i18n="contrast.r2_godani">기획한 대표 본인 전일정 인솔</strong></td>
             </tr>
             <tr>
-              <td class="col-category"><strong>계약이 끝나는 때</strong></td>
-              <td class="col-standard">출발할 때 (공항 배웅 후 끝)</td>
-              <td class="col-godani highlight-cell"><strong>무사히 집에 돌아왔을 때</strong></td>
+              <td class="col-category"><strong data-i18n="contrast.r3_cat">계약이 끝나는 때</strong></td>
+              <td class="col-standard" data-i18n="contrast.r3_std">출발할 때 (공항 배웅 후 끝)</td>
+              <td class="col-godani highlight-cell"><strong data-i18n="contrast.r3_godani">무사히 집에 돌아왔을 때</strong></td>
             </tr>
             <tr>
-              <td class="col-category"><strong>수익원 & 비용</strong></td>
-              <td class="col-standard">옵션 · 팁 · mandatory 쇼핑 수수료</td>
-              <td class="col-godani highlight-cell"><strong>투명한 여행 대금만 (3無 정책)</strong></td>
+              <td class="col-category"><strong data-i18n="contrast.r4_cat">수익원 & 비용</strong></td>
+              <td class="col-standard" data-i18n="contrast.r4_std">옵션 · 팁 · mandatory 쇼핑 수수료</td>
+              <td class="col-godani highlight-cell"><strong data-i18n="contrast.r4_godani">투명한 여행 대금만 (3無 정책)</strong></td>
             </tr>
             <tr>
-              <td class="col-category"><strong>돌발 상황 대응</strong></td>
-              <td class="col-standard">현지 가이드 자율 처리 / 본사 지연</td>
-              <td class="col-godani highlight-cell"><strong>대표의 즉문즉답 & 24h 전문 케어</strong></td>
+              <td class="col-category"><strong data-i18n="contrast.r5_cat">돌발 상황 대응</strong></td>
+              <td class="col-standard" data-i18n="contrast.r5_std">현지 가이드 자율 처리 / 본사 지연</td>
+              <td class="col-godani highlight-cell"><strong data-i18n="contrast.r5_godani">대표의 즉문즉답 & 24h 전문 케어</strong></td>
             </tr>
           </tbody>
         </table>
@@ -361,28 +374,28 @@
       <!-- 3-NO Guarantee Banner -->
       <div class="three-no-banner">
         <div class="three-no-title">
-          <span class="no-badge">ZERO NO'S</span>
-          <h3>약속 1. 예상 밖의 지출을 일절 만들지 않습니다.</h3>
+          <span class="no-badge" data-i18n="contrast.banner_badge">ZERO NO'S</span>
+          <h3 data-i18n="contrast.banner_title">약속 1. 예상 밖의 지출을 일절 만들지 않습니다.</h3>
         </div>
         <div class="three-no-items">
           <div class="no-item">
             <span class="no-number">01</span>
-            <h4>옵션 NO</h4>
-            <p>현지에서 추가되는 가짜 강제 옵션 일절 없음</p>
+            <h4 data-i18n="contrast.no1_title">옵션 NO</h4>
+            <p data-i18n="contrast.no1_desc">현지에서 추가되는 가짜 강제 옵션 일절 없음</p>
           </div>
           <div class="no-item">
             <span class="no-number">02</span>
-            <h4>팁 NO</h4>
-            <p>가이드·기사 팁 요구 등 불필요한 현금 지출 0원</p>
+            <h4 data-i18n="contrast.no2_title">팁 NO</h4>
+            <p data-i18n="contrast.no2_desc">가이드·기사 팁 요구 등 불필요한 현금 지출 0원</p>
           </div>
           <div class="no-item">
             <span class="no-number">03</span>
-            <h4>쇼핑 NO</h4>
-            <p>시간을 낭비하는 원치 않는 의무 쇼핑센터 방문 0회</p>
+            <h4 data-i18n="contrast.no3_title">쇼핑 NO</h4>
+            <p data-i18n="contrast.no3_desc">시간을 낭비하는 원치 않는 의무 쇼핑센터 방문 0회</p>
           </div>
         </div>
         <div class="three-no-footnote text-center">
-          <p>💡 <strong>출발 전 결제 금액이 최종 금액입니다.</strong> 말로만 지키지 않고 손익계산서로 증명합니다.</p>
+          <p data-i18n-html="contrast.footnote">💡 <strong>출발 전 결제 금액이 최종 금액입니다.</strong> 말로만 지키지 않고 손익계산서로 증명합니다.</p>
         </div>
       </div>
     </div>
@@ -392,28 +405,28 @@
   <section class="section lineup-section" id="lineup">
     <div class="container">
       <div class="section-header text-center">
-        <span class="section-subtitle">SPECIALIZED LINEUPS</span>
-        <h2 class="section-title">목적이 선명한 <span class="highlight-gold">5대 투어 라인업</span></h2>
+        <span class="section-subtitle" data-i18n="lineup.subtitle">SPECIALIZED LINEUPS</span>
+        <h2 class="section-title" data-i18n-html="lineup.title">목적이 선명한 <span class="highlight-gold">5대 투어 라인업</span></h2>
         <div class="title-line"></div>
-        <p class="section-desc">모든 여정은 목적이 명확합니다. 대표가 직접 기획하고 인솔하는 고다니투어의 5가지 시그니처 투어.</p>
+        <p class="section-desc" data-i18n="lineup.desc">모든 여정은 목적이 명확합니다. 대표가 직접 기획하고 인솔하는 고다니투어의 5가지 시그니처 투어.</p>
       </div>
 
       <!-- Lineup Nav Tabs -->
       <div class="lineup-tabs" id="lineup-tabs">
         <button class="tab-btn active" data-tab="tab-univ">
-          <span class="tab-icon">🎓</span> 명문대·기업 탐방
+          <span class="tab-icon">🎓</span> <span data-i18n="lineup.tab_univ">명문대·기업 탐방</span>
         </button>
         <button class="tab-btn" data-tab="tab-medical">
-          <span class="tab-icon">🩺</span> 메디컬 & 뷰티
+          <span class="tab-icon">🩺</span> <span data-i18n="lineup.tab_medical">메디컬 & 뷰티</span>
         </button>
         <button class="tab-btn" data-tab="tab-kculture">
-          <span class="tab-icon">🇰🇷</span> K-Culture
+          <span class="tab-icon">🇰🇷</span> <span data-i18n="lineup.tab_kculture">K-Culture</span>
         </button>
         <button class="tab-btn" data-tab="tab-luxury">
-          <span class="tab-icon">👑</span> 프라이빗 럭셔리
+          <span class="tab-icon">👑</span> <span data-i18n="lineup.tab_luxury">프라이빗 럭셔리</span>
         </button>
         <button class="tab-btn" data-tab="tab-wellness">
-          <span class="tab-icon">🍃</span> 미식 & 웰니스
+          <span class="tab-icon">🍃</span> <span data-i18n="lineup.tab_wellness">미식 & 웰니스</span>
         </button>
       </div>
 
@@ -425,30 +438,30 @@
           <div class="lineup-detail-grid">
             <div class="lineup-image-box">
               <img src="/images/pp1.jpg.jpg" alt="명문대 기업 탐방 투어" class="lineup-img">
-              <div class="image-overlay-tag">목적: 동기부여 & 비전 설계</div>
+              <div class="image-overlay-tag" data-i18n="lineup.tab1_tag">목적: 동기부여 & 비전 설계</div>
             </div>
             <div class="lineup-info-box">
-              <span class="lineup-category">LINE 01</span>
-              <h3>명문대 · 글로벌 기업 탐방 투어</h3>
-              <p class="lineup-summary">
+              <span class="lineup-category" data-i18n="lineup.tab1_cat">LINE 01</span>
+              <h3 data-i18n="lineup.tab1_title">명문대 · 글로벌 기업 탐방 투어</h3>
+              <p class="lineup-summary" data-i18n="lineup.tab1_summary">
                 학원장 출신 대표의 깊이 있는 동기부여 인사이트! 아이들의 눈빛과 태도를 바꾸는 인생 전환점 여정.
               </p>
               <ul class="lineup-features">
                 <li>
-                  <span class="feature-title"><i class="check-icon">✓</i> 글로벌 명문 대학 & 혁신 기업</span>
-                  <span class="feature-desc">교정 탐방을 넘어 재학생 멘토링과 미션 수행</span>
+                  <span class="feature-title"><i class="check-icon">✓</i> <span data-i18n="lineup.tab1_f1_title">글로벌 명문 대학 & 혁신 기업</span></span>
+                  <span class="feature-desc" data-i18n="lineup.tab1_f1_desc">교정 탐방을 넘어 재학생 멘토링과 미션 수행</span>
                 </li>
                 <li>
-                  <span class="feature-title"><i class="check-icon">✓</i> 동기부여 전문 코칭</span>
-                  <span class="feature-desc">아이들의 가능성을 깨우는 1:1 라이프 멘토링 세션</span>
+                  <span class="feature-title"><i class="check-icon">✓</i> <span data-i18n="lineup.tab1_f2_title">동기부여 전문 코칭</span></span>
+                  <span class="feature-desc" data-i18n="lineup.tab1_f2_desc">아이들의 가능성을 깨우는 1:1 라이프 멘토링 세션</span>
                 </li>
                 <li>
-                  <span class="feature-title"><i class="check-icon">✓</i> 1년 후에도 이어지는 변화</span>
-                  <span class="feature-desc">단순 여행을 넘어 귀국 후 학업 태도 변화 증언</span>
+                  <span class="feature-title"><i class="check-icon">✓</i> <span data-i18n="lineup.tab1_f3_title">1년 후에도 이어지는 변화</span></span>
+                  <span class="feature-desc" data-i18n="lineup.tab1_f3_desc">단순 여행을 넘어 귀국 후 학업 태도 변화 증언</span>
                 </li>
               </ul>
               <div class="lineup-target">
-                <strong>추천 대상:</strong> 초·중·고·대학생 및 자녀의 미래 비전을 고민하는 학부모
+                <strong data-i18n="lineup.targetLabel">추천 대상:</strong> <span data-i18n="lineup.tab1_target">초·중·고·대학생 및 자녀의 미래 비전을 고민하는 학부모</span>
               </div>
             </div>
           </div>
@@ -459,30 +472,30 @@
           <div class="lineup-detail-grid">
             <div class="lineup-image-box">
               <img src="/images/pp2.jpg.jpg" alt="메디컬 뷰티 투어" class="lineup-img">
-              <div class="image-overlay-tag">목적: 안티에이징 & 헬스 케어</div>
+              <div class="image-overlay-tag" data-i18n="lineup.tab2_tag">목적: 안티에이징 & 헬스 케어</div>
             </div>
             <div class="lineup-info-box">
-              <span class="lineup-category">LINE 02</span>
-              <h3>메디컬 & 뷰티 웰니스 투어</h3>
-              <p class="lineup-summary">
+              <span class="lineup-category" data-i18n="lineup.tab2_cat">LINE 02</span>
+              <h3 data-i18n="lineup.tab2_title">메디컬 & 뷰티 웰니스 투어</h3>
+              <p class="lineup-summary" data-i18n="lineup.tab2_summary">
                 중의사 자격을 갖춘 대표가 직접 동행하여 최고 수준의 검증된 메디컬 케어와 안티에이징 뷰티를 결합한 안전한 휴식.
               </p>
               <ul class="lineup-features">
                 <li>
-                  <span class="feature-title"><i class="check-icon">✓</i> 중의사 자격 대표의 건강 케어</span>
-                  <span class="feature-desc">전 일정 생체 컨디션 체크 및 밀착 가이드</span>
+                  <span class="feature-title"><i class="check-icon">✓</i> <span data-i18n="lineup.tab2_f1_title">중의사 자격 대표의 건강 케어</span></span>
+                  <span class="feature-desc" data-i18n="lineup.tab2_f1_desc">전 일정 생체 컨디션 체크 및 밀착 가이드</span>
                 </li>
                 <li>
-                  <span class="feature-title"><i class="check-icon">✓</i> 하이엔드 메디컬 & 뷰티 스파</span>
-                  <span class="feature-desc">신뢰도 높은 최고 전문 기관 연계</span>
+                  <span class="feature-title"><i class="check-icon">✓</i> <span data-i18n="lineup.tab2_f2_title">하이엔드 메디컬 & 뷰티 스파</span></span>
+                  <span class="feature-desc" data-i18n="lineup.tab2_f2_desc">신뢰도 높은 최고 전문 기관 연계</span>
                 </li>
                 <li>
-                  <span class="feature-title"><i class="check-icon">✓</i> 안전 최우선 맞춤 동선</span>
-                  <span class="feature-desc">체력적 무리 없이 진행되는 프라이빗 힐링 코스</span>
+                  <span class="feature-title"><i class="check-icon">✓</i> <span data-i18n="lineup.tab2_f3_title">안전 최우선 맞춤 동선</span></span>
+                  <span class="feature-desc" data-i18n="lineup.tab2_f3_desc">체력적 무리 없이 진행되는 프라이빗 힐링 코스</span>
                 </li>
               </ul>
               <div class="lineup-target">
-                <strong>추천 대상:</strong> 체계적인 뷰티·건강 관리와 안락한 휴식을 원하는 VVIP
+                <strong data-i18n="lineup.targetLabel">추천 대상:</strong> <span data-i18n="lineup.tab2_target">체계적인 뷰티·건강 관리와 안락한 휴식을 원하는 VVIP</span>
               </div>
             </div>
           </div>
@@ -493,30 +506,30 @@
           <div class="lineup-detail-grid">
             <div class="lineup-image-box">
               <img src="/images/pp3.jpg.jpg" alt="K-Culture 프라이빗 투어" class="lineup-img">
-              <div class="image-overlay-tag">목적: 익스클루시브 K-컬처 체험</div>
+              <div class="image-overlay-tag" data-i18n="lineup.tab3_tag">목적: 익스클루시브 K-컬처 체험</div>
             </div>
             <div class="lineup-info-box">
-              <span class="lineup-category">LINE 03</span>
-              <h3>K-Culture 익스클루시브 투어</h3>
-              <p class="lineup-summary">
+              <span class="lineup-category" data-i18n="lineup.tab3_cat">LINE 03</span>
+              <h3 data-i18n="lineup.tab3_title">K-Culture 익스클루시브 투어</h3>
+              <p class="lineup-summary" data-i18n="lineup.tab3_summary">
                 흔한 패키지 여행이 아닌, 한국의 깊은 멋과 현대 문화의 정수를 경험하는 프라이빗 K-컬처 솔루션.
               </p>
               <ul class="lineup-features">
                 <li>
-                  <span class="feature-title"><i class="check-icon">✓</i> 프라이빗 VIP 컬처 스팟</span>
-                  <span class="feature-desc">일반 관람객 동선과 차별화된 익스클루시브 예약</span>
+                  <span class="feature-title"><i class="check-icon">✓</i> <span data-i18n="lineup.tab3_f1_title">프라이빗 VIP 컬처 스팟</span></span>
+                  <span class="feature-desc" data-i18n="lineup.tab3_f1_desc">일반 관람객 동선과 차별화된 익스클루시브 예약</span>
                 </li>
                 <li>
-                  <span class="feature-title"><i class="check-icon">✓</i> 역사·문화 종합 전문 해설</span>
-                  <span class="feature-desc">63개국 비교 문화에 대한 깊이 있는 스토리텔링</span>
+                  <span class="feature-title"><i class="check-icon">✓</i> <span data-i18n="lineup.tab3_f2_title">역사·문화 종합 전문 해설</span></span>
+                  <span class="feature-desc" data-i18n="lineup.tab3_f2_desc">63개국 비교 문화에 대한 깊이 있는 스토리텔링</span>
                 </li>
                 <li>
-                  <span class="feature-title"><i class="check-icon">✓</i> K-POP, K-뷰티, 미식의 만남</span>
-                  <span class="feature-desc">트렌디함과 전통이 공존하는 프리미엄 연출</span>
+                  <span class="feature-title"><i class="check-icon">✓</i> <span data-i18n="lineup.tab3_f3_title">K-POP, K-뷰티, 미식의 만남</span></span>
+                  <span class="feature-desc" data-i18n="lineup.tab3_f3_desc">트렌디함과 전통이 공존하는 프리미엄 연출</span>
                 </li>
               </ul>
               <div class="lineup-target">
-                <strong>추천 대상:</strong> 방한 VIP 해외 고객 및 K-컬처의 참맛을 느끼고 싶은 리더
+                <strong data-i18n="lineup.targetLabel">추천 대상:</strong> <span data-i18n="lineup.tab3_target">방한 VIP 해외 고객 및 K-컬처의 참맛을 느끼고 싶은 리더</span>
               </div>
             </div>
           </div>
@@ -527,30 +540,30 @@
           <div class="lineup-detail-grid">
             <div class="lineup-image-box">
               <img src="/images/pp4.jpg.jpg" alt="프라이빗 럭셔리 투어" class="lineup-img">
-              <div class="image-overlay-tag">목적: 100% 꼬스똠 맞춤 하이엔드</div>
+              <div class="image-overlay-tag" data-i18n="lineup.tab4_tag">목적: 100% 꼬스똠 맞춤 하이엔드</div>
             </div>
             <div class="lineup-info-box">
-              <span class="lineup-category">LINE 04</span>
-              <h3>프라이빗 럭셔리 맞춤 여정</h3>
-              <p class="lineup-summary">
+              <span class="lineup-category" data-i18n="lineup.tab4_cat">LINE 04</span>
+              <h3 data-i18n="lineup.tab4_title">프라이빗 럭셔리 맞춤 여정</h3>
+              <p class="lineup-summary" data-i18n="lineup.tab4_summary">
                 단 한 팀만을 위한 VIP 맞춤 설계. 일정 기획부터 VIP 전용 의전 차량 제공, 전문 가이드까지 완벽한 비공개 여정.
               </p>
               <ul class="lineup-features">
                 <li>
-                  <span class="feature-title"><i class="check-icon">✓</i> 100% 단독 진행</span>
-                  <span class="feature-desc">외부 인원 동승 없는 우리 가족·단체만을 위한 프라이빗</span>
+                  <span class="feature-title"><i class="check-icon">✓</i> <span data-i18n="lineup.tab4_f1_title">100% 단독 진행</span></span>
+                  <span class="feature-desc" data-i18n="lineup.tab4_f1_desc">외부 인원 동승 없는 우리 가족·단체만을 위한 프라이빗</span>
                 </li>
                 <li>
-                  <span class="feature-title"><i class="check-icon">✓</i> 대표의 직접 의전 & 전문 가이딩</span>
-                  <span class="feature-desc">안전하고 쾌적한 프리미엄 전용 의전 차량 이동</span>
+                  <span class="feature-title"><i class="check-icon">✓</i> <span data-i18n="lineup.tab4_f2_title">대표의 직접 의전 & 전문 가이딩</span></span>
+                  <span class="feature-desc" data-i18n="lineup.tab4_f2_desc">안전하고 쾌적한 프리미엄 전용 의전 차량 이동</span>
                 </li>
                 <li>
-                  <span class="feature-title"><i class="check-icon">✓</i> 유연한 비스포크 일정</span>
-                  <span class="feature-desc">컨디션과 날씨에 맞춰 언제든 최적화되는 유연함</span>
+                  <span class="feature-title"><i class="check-icon">✓</i> <span data-i18n="lineup.tab4_f3_title">유연한 비스포크 일정</span></span>
+                  <span class="feature-desc" data-i18n="lineup.tab4_f3_desc">컨디션과 날씨에 맞춰 언제든 최적화되는 유연함</span>
                 </li>
               </ul>
               <div class="lineup-target">
-                <strong>추천 대상:</strong> 프라이빗 가족 모임, 기업 CEO & VIP 비즈니스 단체
+                <strong data-i18n="lineup.targetLabel">추천 대상:</strong> <span data-i18n="lineup.tab4_target">프라이빗 가족 모임, 기업 CEO & VIP 비즈니스 단체</span>
               </div>
             </div>
           </div>
@@ -561,30 +574,30 @@
           <div class="lineup-detail-grid">
             <div class="lineup-image-box">
               <img src="/images/pp5.jpg.jpg" alt="미식 웰니스 투어" class="lineup-img">
-              <div class="image-overlay-tag">목적: 치유 & 셰프 힐링 미식</div>
+              <div class="image-overlay-tag" data-i18n="lineup.tab5_tag">목적: 치유 & 셰프 힐링 미식</div>
             </div>
             <div class="lineup-info-box">
-              <span class="lineup-category">LINE 05</span>
-              <h3>미식 & 웰니스 힐링 투어</h3>
-              <p class="lineup-summary">
+              <span class="lineup-category" data-i18n="lineup.tab5_cat">LINE 05</span>
+              <h3 data-i18n="lineup.tab5_title">미식 & 웰니스 힐링 투어</h3>
+              <p class="lineup-summary" data-i18n="lineup.tab5_summary">
                 열 번 넘게 방문한 아홉 나라의 골목 미식 노하우! 식재료의 본질과 재충전의 온전한 쉼을 경험합니다.
               </p>
               <ul class="lineup-features">
                 <li>
-                  <span class="feature-title"><i class="check-icon">✓</i> 검증된 다이닝 스팟</span>
-                  <span class="feature-desc">단순 유명 맛집이 아닌 깊이 있는 로컬 다이닝</span>
+                  <span class="feature-title"><i class="check-icon">✓</i> <span data-i18n="lineup.tab5_f1_title">검증된 다이닝 스팟</span></span>
+                  <span class="feature-desc" data-i18n="lineup.tab5_f1_desc">단순 유명 맛집이 아닌 깊이 있는 로컬 다이닝</span>
                 </li>
                 <li>
-                  <span class="feature-title"><i class="check-icon">✓</i> 몸과 마음의 웰니스 케어</span>
-                  <span class="feature-desc">63개국 웰니스 다이닝 노하우 바탕의 건강식 구성</span>
+                  <span class="feature-title"><i class="check-icon">✓</i> <span data-i18n="lineup.tab5_f2_title">몸과 마음의 웰니스 케어</span></span>
+                  <span class="feature-desc" data-i18n="lineup.tab5_f2_desc">63개국 웰니스 다이닝 노하우 바탕의 건강식 구성</span>
                 </li>
                 <li>
-                  <span class="feature-title"><i class="check-icon">✓</i> 여유로운 슬로우 트래블</span>
-                  <span class="feature-desc">일정보다 소화와 몸의 재충전이 최우선</span>
+                  <span class="feature-title"><i class="check-icon">✓</i> <span data-i18n="lineup.tab5_f3_title">여유로운 슬로우 트래블</span></span>
+                  <span class="feature-desc" data-i18n="lineup.tab5_f3_desc">일정보다 소화와 몸의 재충전이 최우선</span>
                 </li>
               </ul>
               <div class="lineup-target">
-                <strong>추천 대상:</strong> 스트레스 해소와 식도락 힐링이 필요한 프리미엄 여행객
+                <strong data-i18n="lineup.targetLabel">추천 대상:</strong> <span data-i18n="lineup.tab5_target">스트레스 해소와 식도락 힐링이 필요한 프리미엄 여행객</span>
               </div>
             </div>
           </div>
@@ -601,43 +614,43 @@
         <div class="founder-image-wrapper">
           <img src="/images/founder_song.jpg" alt="고다니투어 송민우 대표" class="founder-main-img" loading="lazy" decoding="async">
           <div class="founder-badge-card">
-            <span class="badge-number">600+</span>
-            <span class="badge-text">비행 기록 & 사흘에 한 번 출국</span>
+            <span class="badge-number" data-i18n="founder.badge_num">600+</span>
+            <span class="badge-text" data-i18n="founder.badge_text">비행 기록 & 사흘에 한 번 출국</span>
           </div>
         </div>
 
         <div class="founder-story-content">
-          <span class="section-subtitle">FOUNDER'S STORY</span>
-          <h2 class="section-title">
+          <span class="section-subtitle" data-i18n="founder.subtitle">FOUNDER'S STORY</span>
+          <h2 class="section-title" data-i18n-html="founder.title">
             "사람들이 물어보기 시작했습니다.<br>
             <span class="highlight-gold">'그럼 같이 가주면 안 되냐'</span>고요."
           </h2>
 
           <div class="story-body">
-            <p>
+            <p data-i18n="founder.p1">
               63개국 600회 비행 경험으로 무엇을 물어도 현장 노하우로 즉시 답해드렸습니다. 그러던 중 한 손님이 말씀하셨습니다.
             </p>
-            <blockquote class="story-quote">
+            <blockquote class="story-quote" data-i18n="founder.quote">
               "대표님, 그럼 저와 같이 가주시면 안 될까요?"
             </blockquote>
-            <p>
+            <p data-i18n="founder.p2">
               그 한마디로 시작되었습니다. 고다니투어는 손님만 비행기에 보내지 않고, 대표가 직접 기획하고 공항부터 끝까지 동행합니다.
             </p>
           </div>
 
           <!-- 6 Direct Functions -->
           <div class="six-roles-title">
-            <h4>대표 1인이 직접 수행하는 6가지 필수 기능</h4>
+            <h4 data-i18n="founder.roles_title">대표 1인이 직접 수행하는 6가지 필수 기능</h4>
           </div>
           <div class="six-roles-grid">
-            <div class="role-chip">📝 <strong>기획</strong> (직접 설계)</div>
-            <div class="role-chip">💬 <strong>컨설팅</strong> (즉문즉답)</div>
-            <div class="role-chip">🚩 <strong>인솔</strong> (공항부터 동행)</div>
-            <div class="role-chip">🗣️ <strong>가이드</strong> (전문 해설)</div>
-            <div class="role-chip">✨ <strong>VIP의전</strong> (전용 의전케어)</div>
-            <div class="role-chip">🩺 <strong>건강케어</strong> (중의사 케어)</div>
+            <div class="role-chip" data-i18n-html="founder.role1">📝 <strong>기획</strong> (직접 설계)</div>
+            <div class="role-chip" data-i18n-html="founder.role2">💬 <strong>컨설팅</strong> (즉문즉답)</div>
+            <div class="role-chip" data-i18n-html="founder.role3">🚩 <strong>인솔</strong> (공항부터 동행)</div>
+            <div class="role-chip" data-i18n-html="founder.role4">🗣️ <strong>가이드</strong> (전문 해설)</div>
+            <div class="role-chip" data-i18n-html="founder.role5">✨ <strong>VIP의전</strong> (전용 의전케어)</div>
+            <div class="role-chip" data-i18n-html="founder.role6">🩺 <strong>건강케어</strong> (중의사 케어)</div>
           </div>
-          <p class="roles-note">※ 외주 하청이 일절 없으므로 책임을 다른 사람에게 미루지 않습니다.</p>
+          <p class="roles-note" data-i18n="founder.roles_note">※ 외주 하청이 일절 없으므로 책임을 다른 사람에게 미루지 않습니다.</p>
         </div>
       </div>
     </div>
@@ -647,58 +660,58 @@
   <section class="section proof-section" id="proof">
     <div class="container">
       <div class="section-header text-center">
-        <span class="section-subtitle">PROOFS & REVIEWS</span>
-        <h2 class="section-title">말이 아닌 <span class="highlight-gold">기록과 변화</span>로 증명합니다</h2>
+        <span class="section-subtitle" data-i18n="proof.subtitle">PROOFS & REVIEWS</span>
+        <h2 class="section-title" data-i18n-html="proof.title">말이 아닌 <span class="highlight-gold">기록과 변화</span>로 증명합니다</h2>
         <div class="title-line"></div>
-        <p class="section-desc">날짜 박힌 여행기 기록과 다녀온 손님들의 실제 목소리입니다.</p>
+        <p class="section-desc" data-i18n="proof.desc">날짜 박힌 여행기 기록과 다녀온 손님들의 실제 목소리입니다.</p>
       </div>
 
       <!-- Proof Grid -->
       <div class="proof-numbers-grid">
         <div class="proof-num-card">
-          <div class="pnum">63개국</div>
-          <div class="pdesc">책상 위 가짜 일정이 아닌 직접 밟은 현장 데이터</div>
+          <div class="pnum" data-i18n="proof.p1_num">63개국</div>
+          <div class="pdesc" data-i18n="proof.p1_desc">책상 위 가짜 일정이 아닌 직접 밟은 현장 데이터</div>
         </div>
         <div class="proof-num-card">
-          <div class="pnum">9개국</div>
-          <div class="pdesc">열 번 넘게 다녀와 계절과 골목이 눈에 보이는 나라</div>
+          <div class="pnum" data-i18n="proof.p2_num">9개국</div>
+          <div class="pdesc" data-i18n="proof.p2_desc">열 번 넘게 다녀와 계절과 골목이 눈에 보이는 나라</div>
         </div>
         <div class="proof-num-card">
-          <div class="pnum">600+ 회</div>
-          <div class="pdesc">가장 돌발상황 많은 항공 구간을 통과한 경험</div>
+          <div class="pnum" data-i18n="proof.p3_num">600+ 회</div>
+          <div class="pdesc" data-i18n="proof.p3_desc">가장 돌발상황 많은 항공 구간을 통과한 경험</div>
         </div>
         <div class="proof-num-card">
-          <div class="pnum">연 130회+</div>
-          <div class="pdesc">2024·2025년 기준 지금도 계속되는 최신 현장 감각</div>
+          <div class="pnum" data-i18n="proof.p4_num">연 130회+</div>
+          <div class="pdesc" data-i18n="proof.p4_desc">2024·2025년 기준 지금도 계속되는 최신 현장 감각</div>
         </div>
       </div>
 
       <!-- Customer Testimonials -->
       <div class="testimonials-wrapper">
-        <h3 class="testimonial-section-title text-center">학부모와 참가자가 이야기하는 고다니투어</h3>
+        <h3 class="testimonial-section-title text-center" data-i18n="proof.test_title">학부모와 참가자가 이야기하는 고다니투어</h3>
         <div class="testimonials-grid">
           <div class="testimonial-card">
             <div class="quote-mark">“</div>
-            <p class="testimonial-text">
+            <p class="testimonial-text" data-i18n="proof.test1_text">
               "여행이 끝난 지 1년이 지났는데도 아이가 먼저 고다니 대표님께 안부 연락을 드리더라고요. 단순한 관광이 아니라 아이의 가치관을 넓혀준 진짜 인생의 멘토를 만났습니다."
             </p>
             <div class="testimonial-author">
               <div class="author-info">
-                <strong>명문대 탐방 참여 학생 학부모</strong>
-                <span>1년 뒤 먼저 연락 온 학생 스토리</span>
+                <strong data-i18n="proof.test1_author">명문대 탐방 참여 학생 학부모</strong>
+                <span data-i18n="proof.test1_role">1년 뒤 먼저 연락 온 학생 스토리</span>
               </div>
             </div>
           </div>
 
           <div class="testimonial-card">
             <div class="quote-mark">“</div>
-            <p class="testimonial-text">
+            <p class="testimonial-text" data-i18n="proof.test2_text">
               "여행에서 돌아온 뒤 아이의 태도와 눈빛부터 달라졌습니다. '만족도' 수준이 아니라 아이의 '변화'를 만들어주는 여행은 고다니투어가 처음이었습니다."
             </p>
             <div class="testimonial-author">
               <div class="author-info">
-                <strong>비전 탐방 프로그램 참가자 학부모</strong>
-                <span>돌아온 다음의 자녀 변화 증언</span>
+                <strong data-i18n="proof.test2_author">비전 탐방 프로그램 참가자 학부모</strong>
+                <span data-i18n="proof.test2_role">돌아온 다음의 자녀 변화 증언</span>
               </div>
             </div>
           </div>
@@ -707,7 +720,7 @@
 
       <!-- Real Photo Gallery -->
       <div class="gallery-wrapper">
-        <h3 class="gallery-title text-center">전 세계 63개국 현장 갤러리</h3>
+        <h3 class="gallery-title text-center" data-i18n="proof.gallery_title">전 세계 63개국 현장 갤러리</h3>
         <div class="gallery-grid" id="gallery-grid">
           <div class="gallery-item" data-src="/images/hh1.jpg.jpg">
             <img src="/images/hh1.jpg.jpg" alt="고다니투어 현장 1" loading="lazy">
@@ -743,51 +756,51 @@
   <section class="section faq-section" id="faq">
     <div class="container">
       <div class="section-header text-center">
-        <span class="section-subtitle">FAQ</span>
-        <h2 class="section-title">자주 묻는 <span class="highlight-gold">질문</span></h2>
+        <span class="section-subtitle" data-i18n="faq.subtitle">FAQ</span>
+        <h2 class="section-title" data-i18n-html="faq.title">자주 묻는 <span class="highlight-gold">질문</span></h2>
         <div class="title-line"></div>
-        <p class="section-desc">고다니투어와 동행 여정에 대해 가장 많이 묻고 답해주신 핵심 질문들입니다.</p>
+        <p class="section-desc" data-i18n="faq.desc">고다니투어와 동행 여정에 대해 가장 많이 묻고 답해주신 핵심 질문들입니다.</p>
       </div>
 
       <div class="faq-container">
         <div class="faq-accordion" id="faq-accordion">
           <div class="faq-item active">
             <button class="faq-question">
-              <span>Q1. 일반 패키지 여행사와 가장 다른 점은 무엇인가요?</span>
+              <span data-i18n="faq.q1">Q1. 일반 패키지 여행사와 가장 다른 점은 무엇인가요?</span>
               <i class="faq-icon">+</i>
             </button>
             <div class="faq-answer">
-              <p>일반 여행사는 손님을 여행지로 배웅하고 외주 가이드에게 위탁합니다. 반면 고다니투어는 기획한 대표가 공항 출국부터 귀국까지 전 일정을 직접 동행하며 인솔, 가이드, VIP의전, 건강케어를 직접 담당합니다.</p>
+              <p data-i18n="faq.a1">일반 여행사는 손님을 여행지로 배웅하고 외주 가이드에게 위탁합니다. 반면 고다니투어는 기획한 대표가 공항 출국부터 귀국까지 전 일정을 직접 동행하며 인솔, 가이드, VIP의전, 건강케어를 직접 담당합니다.</p>
             </div>
           </div>
 
           <div class="faq-item">
             <button class="faq-question">
-              <span>Q2. 옵션, 팁, 쇼핑이 정말 추가금액 없이 0원인가요?</span>
+              <span data-i18n="faq.q2">Q2. 옵션, 팁, 쇼핑이 정말 추가금액 없이 0원인가요?</span>
               <i class="faq-icon">+</i>
             </button>
             <div class="faq-answer">
-              <p>네, 맞습니다! 고다니투어는 출발 전 확정된 결제 금액이 최종 금액입니다. 현지에서의 강제 옵션, 가이드 팁, 의무 쇼핑센터 방문이 일절 없습니다.</p>
+              <p data-i18n="faq.a2">네, 맞습니다! 고다니투어는 출발 전 확정된 결제 금액이 최종 금액입니다. 현지에서의 강제 옵션, 가이드 팁, 의무 쇼핑센터 방문이 일절 없습니다.</p>
             </div>
           </div>
 
           <div class="faq-item">
             <button class="faq-question">
-              <span>Q3. 건강이 걱정되거나 체력이 약한 여행객도 가능한가요?</span>
+              <span data-i18n="faq.q3">Q3. 건강이 걱정되거나 체력이 약한 여행객도 가능한가요?</span>
               <i class="faq-icon">+</i>
             </button>
             <div class="faq-answer">
-              <p>고다니 대표는 중의사 자격을 보유하고 있어 전 일정 손님의 맥과 생체 컨디션을 지속적으로 살펴봅니다. 무리한 일정 대신 몸의 상태에 맞춘 최적의 속도로 안전하게 케어해드립니다.</p>
+              <p data-i18n="faq.a3">고다니 대표는 중의사 자격을 보유하고 있어 전 일정 손님의 맥과 생체 컨디션을 지속적으로 살펴봅니다. 무리한 일정 대신 몸의 상태에 맞춘 최적의 속도로 안전하게 케어해드립니다.</p>
             </div>
           </div>
 
           <div class="faq-item">
             <button class="faq-question">
-              <span>Q4. 명문대 탐방 투어는 어떤 아이들에게 적합한가요?</span>
+              <span data-i18n="faq.q4">Q4. 명문대 탐방 투어는 어떤 아이들에게 적합한가요?</span>
               <i class="faq-icon">+</i>
             </button>
             <div class="faq-answer">
-              <p>학원장 출신의 대표가 아이들의 비전과 공부 목적을 깨워주는 동기부여 프로그램입니다. 단순 관광지 관람이 아니라 미래에 대한 자신감과 태도의 변화를 목표로 합니다.</p>
+              <p data-i18n="faq.a4">학원장 출신의 대표가 아이들의 비전과 공부 목적을 깨워주는 동기부여 프로그램입니다. 단순 관광지 관람이 아니라 미래에 대한 자신감과 태도의 변화를 목표로 합니다.</p>
             </div>
           </div>
         </div>
@@ -796,15 +809,15 @@
       <!-- KakaoTalk Consultation Banner Card -->
       <div class="kakao-consult-banner">
         <div class="kakao-banner-content">
-          <div class="kakao-badge">💬 100% 대표 직접 답변</div>
-          <h3>궁금하신 점이 있으신가요? 카톡으로 바로 물어보세요!</h3>
+          <div class="kakao-badge" data-i18n="faq.banner_badge">💬 100% 대표 직접 답변</div>
+          <h3 data-i18n="faq.banner_title">궁금하신 점이 있으신가요? 카톡으로 바로 물어보세요!</h3>
         </div>
         <div class="kakao-banner-action">
           <a href="https://pf.kakao.com/_xfxbkxaX/chat" target="_blank" rel="noopener noreferrer" class="btn btn-kakao btn-lg">
             <svg class="kakao-svg" viewBox="0 0 24 24" width="22" height="22" fill="currentColor">
               <path d="M12 3C6.477 3 2 6.477 2 10.771c0 2.766 1.848 5.19 4.636 6.545-.2.748-.737 2.723-.847 3.153-.133.525.192.518.406.377.168-.112 2.658-1.815 3.738-2.553.673.094 1.364.143 2.067.143 5.523 0 10-3.477 10-7.771C22 6.477 17.523 3 12 3z"/>
             </svg>
-            <span>카카오톡 1:1 대표 상담하기</span>
+            <span data-i18n="faq.banner_btn">카카오톡 1:1 대표 상담하기</span>
           </a>
         </div>
       </div>
@@ -820,35 +833,35 @@
       <div class="footer-header">
         <a href="#" class="brand-logo footer-logo">
           <span class="logo-accent">GODANI</span> TOUR
-          <span class="logo-sub">고다니투어</span>
+          <span class="logo-sub" data-i18n="nav.brandSub">고다니투어</span>
         </a>
         <div class="footer-header-badges">
           <div class="footer-header-promise">
-            <span class="promise-tag">3無 약속</span>
-            <span class="promise-text">0% Option · 0 Tip · 0 Shopping</span>
+            <span class="promise-tag" data-i18n="footer.promise_tag">3無 약속</span>
+            <span class="promise-text" data-i18n="footer.promise_text">0% Option · 0 Tip · 0 Shopping</span>
           </div>
           <div class="footer-insurance-badge">
             <span class="insurance-badge-icon">🛡️</span>
-            <span class="insurance-badge-text">2.5억원 보증보험 가입</span>
+            <span class="insurance-badge-text" data-i18n="footer.insurance_text">2.5억원 보증보험 가입</span>
           </div>
         </div>
       </div>
 
       <!-- Legal Policies Bar -->
       <div class="footer-legal-bar">
-        <button type="button" class="legal-btn font-bold" id="btn-privacy">개인정보처리방침</button>
+        <button type="button" class="legal-btn font-bold" id="btn-privacy" data-i18n="footer.privacy_btn">개인정보처리방침</button>
         <span class="sep">|</span>
-        <button type="button" class="legal-btn" id="btn-terms">이용약관 및 국외여행 표준약관</button>
+        <button type="button" class="legal-btn" id="btn-terms" data-i18n="footer.terms_btn">이용약관 및 국외여행 표준약관</button>
         <span class="sep">|</span>
-        <a href="https://www.ftc.go.kr/bizCommPop.do?wrkr_no=4504001272" target="_blank" rel="noopener noreferrer" class="legal-link">사업자정보확인</a>
+        <a href="https://www.ftc.go.kr/bizCommPop.do?wrkr_no=4504001272" target="_blank" rel="noopener noreferrer" class="legal-link" data-i18n="footer.business_check">사업자정보확인</a>
       </div>
 
       <!-- Business & Customer Support Info -->
       <div class="footer-body">
         <div class="footer-info-row">
-          <span><strong>상호:</strong> 고다니(Godani)투어</span>
+          <span><strong>상호:</strong> <span data-i18n="footer.company_name">고다니(Godani)투어</span></span>
           <span class="sep">|</span>
-          <span><strong>대표자명:</strong> 송민우</span>
+          <span><strong>대표자명:</strong> <span data-i18n="footer.ceo">송민우</span></span>
           <span class="sep">|</span>
           <span><strong>사업자등록번호:</strong> 450-40-01272</span>
           <span class="sep">|</span>
@@ -858,7 +871,7 @@
         </div>
 
         <div class="footer-info-row">
-          <span><strong>사업장 소재지:</strong> 대구 수성구 동대구로 95 108동 B1 아고라11호</span>
+          <span><strong>사업장 소재지:</strong> <span data-i18n="footer.address">대구 수성구 동대구로 95 108동 B1 아고라11호</span></span>
           <span class="sep">|</span>
           <span><strong>대표 연락처:</strong> <a href="tel:01021732707" class="footer-link">010-2173-2707</a></span>
           <span class="sep">|</span>
@@ -866,32 +879,45 @@
         </div>
 
         <div class="footer-info-row">
-          <span><strong>상담 가능 시간:</strong> 09:00 ~ 18:00 (연중무휴 대표 직접 상담)</span>
+          <span><strong>상담 가능 시간:</strong> <span data-i18n="footer.hours">09:00 ~ 18:00 (연중무휴 대표 직접 상담)</span></span>
           <span class="sep">|</span>
-          <span><strong>상담 채널:</strong> <a href="https://pf.kakao.com/_xfxbkxaX/chat" target="_blank" rel="noopener noreferrer" class="footer-kakao-link">카카오톡 1:1 대표 상담 (채널 바로가기)</a></span>
+          <span><strong>상담 채널:</strong> <a href="https://pf.kakao.com/_xfxbkxaX/chat" target="_blank" rel="noopener noreferrer" class="footer-kakao-link" data-i18n="footer.consult_channel">카카오톡 1:1 대표 상담 (채널 바로가기)</a></span>
           <span class="sep">|</span>
-          <span><strong>신뢰 보증 정보:</strong> 영업보증보험 / 기획여행 보증보험 가입 (2.5억원 서울보증보험 가입)</span>
+          <span><strong>신뢰 보증 정보:</strong> <span data-i18n="footer.guarantee_info">영업보증보험 / 기획여행 보증보험 가입 (2.5억원 서울보증보험 가입)</span></span>
         </div>
       </div>
 
       <!-- Copyright -->
       <div class="footer-bottom">
         <p>&copy; 2026 GODANI TOUR. All Rights Reserved.</p>
-        <p class="footer-bottom-tagline">대표가 함께 떠나는 프리미엄 목적 여행 전문</p>
+        <p class="footer-bottom-tagline" data-i18n="footer.tagline">대표가 함께 떠나는 프리미엄 목적 여행 전문</p>
       </div>
 
     </div>
   </footer>
 
-  <!-- Floating KakaoTalk Quick Consultation Button -->
-  <a href="https://pf.kakao.com/_xfxbkxaX/chat" target="_blank" rel="noopener noreferrer" class="floating-kakao-btn" id="floating-kakao" aria-label="카카오톡 1:1 상담하기">
-    <div class="floating-kakao-icon">
-      <svg class="kakao-svg" viewBox="0 0 24 24" width="28" height="28" fill="currentColor">
-        <path d="M12 3C6.477 3 2 6.477 2 10.771c0 2.766 1.848 5.19 4.636 6.545-.2.748-.737 2.723-.847 3.153-.133.525.192.518.406.377.168-.112 2.658-1.815 3.738-2.553.673.094 1.364.143 2.067.143 5.523 0 10-3.477 10-7.771C22 6.477 17.523 3 12 3z"/>
-      </svg>
-    </div>
-    <span class="floating-kakao-text">카톡 1:1 상담</span>
-  </a>
+  <!-- Floating Consultation Buttons (KakaoTalk & LINE) -->
+  <div class="floating-consult-group" id="floating-consult-group">
+    <!-- KakaoTalk Floating Button -->
+    <a href="https://pf.kakao.com/_xfxbkxaX/chat" target="_blank" rel="noopener noreferrer" class="floating-consult-btn floating-kakao-btn" id="floating-kakao" aria-label="카카오톡 1:1 상담하기">
+      <div class="floating-icon floating-kakao-icon">
+        <svg class="kakao-svg" viewBox="0 0 24 24" width="24" height="24" fill="currentColor">
+          <path d="M12 3C6.477 3 2 6.477 2 10.771c0 2.766 1.848 5.19 4.636 6.545-.2.748-.737 2.723-.847 3.153-.133.525.192.518.406.377.168-.112 2.658-1.815 3.738-2.553.673.094 1.364.143 2.067.143 5.523 0 10-3.477 10-7.771C22 6.477 17.523 3 12 3z"/>
+        </svg>
+      </div>
+      <span class="floating-text floating-kakao-text" data-i18n="floating.kakaoText">카톡 1:1 상담</span>
+    </a>
+
+    <!-- LINE Floating Button (카톡버튼 아래에 배치) -->
+    <a href="https://line.me/R/ti/p/@godanitour" target="_blank" rel="noopener noreferrer" class="floating-consult-btn floating-line-btn" id="floating-line" aria-label="LINE 1:1 상담하기">
+      <div class="floating-icon floating-line-icon">
+        <svg class="line-svg" viewBox="0 0 24 24" width="24" height="24" fill="currentColor">
+          <path d="M21.2 10.6c0-4.6-4.6-8.3-10.2-8.3S.8 6 .8 10.6c0 4.1 3.7 7.6 8.6 8.2.3.1.8.2.9.6.1.4.1.9 0 1.2l-.3 1.6c-.1.5-.3 1.3.8.7 1.1-.6 6-3.6 8.2-6.1 2-2 3.2-4 3.2-6.2zM7.7 13.1H5.4c-.3 0-.5-.2-.5-.5V9.4c0-.3.2-.5.5-.5s.5.2.5.5v2.7h1.8c.3 0 .5.2.5.5 0 .3-.2.5-.5.5zm2.7-.5c0 .3-.2.5-.5.5s-.5-.2-.5-.5V9.4c0-.3.2-.5.5-.5s.5.2.5.5v3.2zm4.8 0c0 .2-.1.4-.3.5-.1.1-.3.1-.4.1-.1 0-.3 0-.4-.1l-2-2.7v2.2c0 .3-.2.5-.5.5s-.5-.2-.5-.5V9.4c0-.2.1-.4.3-.5.2-.2.5-.2.7 0l2 2.7V9.4c0-.3.2-.5.5-.5s.5.2.5.5v3.2zm3.7-2.7c.3 0 .5.2.5.5 0 .3-.2.5-.5.5h-1.8v.8h1.8c.3 0 .5.2.5.5 0 .3-.2.5-.5.5h-2.3c-.3 0-.5-.2-.5-.5V9.4c0-.3.2-.5.5-.5h2.3c.3 0 .5.2.5.5 0 .3-.2.5-.5.5h-1.8v.8h1.8z"/>
+        </svg>
+      </div>
+      <span class="floating-text floating-line-text" data-i18n="floating.lineText">LINE 1:1 상담</span>
+    </a>
+  </div>
 
   <!-- Lightbox Modal -->
   <div class="lightbox-modal" id="lightbox">
@@ -903,7 +929,7 @@
   <div class="policy-modal" id="modal-privacy" role="dialog" aria-modal="true" aria-labelledby="modal-privacy-title">
     <div class="policy-modal-dialog">
       <div class="policy-modal-header">
-        <h3 id="modal-privacy-title">개인정보처리방침</h3>
+        <h3 id="modal-privacy-title" data-i18n="modals.privacy_title">개인정보처리방침</h3>
         <button type="button" class="policy-modal-close" aria-label="닫기">&times;</button>
       </div>
       <div class="policy-modal-body">
@@ -934,7 +960,7 @@
         <p><strong>책임자:</strong> 송민우 대표 | <strong>연락처:</strong> 010-2173-2707 | <strong>이메일:</strong> daifudaniel@naver.com</p>
       </div>
       <div class="policy-modal-footer">
-        <button type="button" class="btn btn-secondary policy-close-btn">확인</button>
+        <button type="button" class="btn btn-secondary policy-close-btn" data-i18n="modals.confirm_btn">확인</button>
       </div>
     </div>
   </div>
@@ -943,7 +969,7 @@
   <div class="policy-modal" id="modal-terms" role="dialog" aria-modal="true" aria-labelledby="modal-terms-title">
     <div class="policy-modal-dialog">
       <div class="policy-modal-header">
-        <h3 id="modal-terms-title">이용약관 및 국외여행 표준약관</h3>
+        <h3 id="modal-terms-title" data-i18n="modals.terms_title">이용약관 및 국외여행 표준약관</h3>
         <button type="button" class="policy-modal-close" aria-label="닫기">&times;</button>
       </div>
       <div class="policy-modal-body">
@@ -971,7 +997,7 @@
         <p class="policy-note">* 맞춤형 항공권 및 전용 숙소 등 특약이 적용되는 상품의 경우 별도 특약 취소 규정이 사전 고지 및 적용될 수 있습니다.</p>
       </div>
       <div class="policy-modal-footer">
-        <button type="button" class="btn btn-secondary policy-close-btn">확인</button>
+        <button type="button" class="btn btn-secondary policy-close-btn" data-i18n="modals.confirm_btn">확인</button>
       </div>
     </div>
   </div>

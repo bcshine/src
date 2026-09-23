@@ -43,6 +43,14 @@ document.addEventListener('DOMContentLoaded', () => {
         }
       });
     });
+
+    // Close mobile nav when clicking outside
+    document.addEventListener('click', (e) => {
+      if (navLinks.classList.contains('active') && !navLinks.contains(e.target) && !mobileToggle.contains(e.target)) {
+        navLinks.classList.remove('active');
+        mobileToggle.setAttribute('aria-expanded', 'false');
+      }
+    });
   }
 
   // =========================================================================

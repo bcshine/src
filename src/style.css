@@ -317,28 +317,24 @@ img {
 .lang-btn {
   display: inline-flex;
   align-items: center;
-  gap: 4px;
+  justify-content: center;
   background: transparent;
   border: none;
   outline: none;
   cursor: pointer;
-  padding: 5px 10px;
+  padding: 5px 12px;
   border-radius: var(--radius-pill);
   font-family: var(--font-en);
-  font-size: 0.82rem;
-  font-weight: 700;
+  font-size: 0.8rem;
+  font-weight: 800;
+  letter-spacing: 0.5px;
   color: var(--text-sub);
   transition: all var(--transition-fast);
   line-height: 1;
 }
 
-.lang-btn .lang-flag {
-  font-size: 0.95rem;
-  line-height: 1;
-}
-
 .lang-btn .lang-text {
-  font-size: 0.78rem;
+  font-size: 0.8rem;
   font-weight: 800;
   letter-spacing: 0.5px;
 }
@@ -351,10 +347,6 @@ img {
   background: var(--accent-navy);
   color: #ffffff;
   box-shadow: 0 2px 6px rgba(15, 39, 68, 0.25);
-}
-
-.lang-btn.active .lang-flag {
-  transform: scale(1.05);
 }
 
 .lang-divider {
@@ -2494,6 +2486,9 @@ html[lang="ja"] .section-title {
     align-items: flex-start;
     gap: 6px;
   }
+  .footer {
+    padding-bottom: 72px;
+  }
 }
 
 @media (max-width: 480px) {
@@ -2501,9 +2496,11 @@ html[lang="ja"] .section-title {
   .section-title { font-size: 1.5rem; }
   .hero-title { font-size: 1.55rem; letter-spacing: -0.3px; }
   
-  .lang-switcher { padding: 2px 4px; }
-  .lang-btn { padding: 3px 6px; font-size: 0.76rem; }
-  .lang-btn .lang-flag { font-size: 0.85rem; }
+  .brand-logo { font-size: 1.25rem; gap: 5px; }
+  .brand-logo .logo-sub { font-size: 0.76rem; }
+  .lang-switcher { padding: 2px 4px; gap: 1px; }
+  .lang-btn { padding: 3px 8px; font-size: 0.74rem; }
+  .lang-btn .lang-text { font-size: 0.74rem; }
   .nav-actions { gap: 8px; }
   
   .hero-stats-grid { 
@@ -2530,6 +2527,10 @@ html[lang="ja"] .section-title {
   .three-no-banner { padding: 20px 14px; }
   .three-no-title h3 { font-size: 1.12rem; }
 
+  .footer {
+    padding-bottom: 78px;
+  }
+
   .floating-consult-group {
     bottom: 14px;
     right: 12px;
@@ -2543,6 +2544,22 @@ html[lang="ja"] .section-title {
     width: 20px;
     height: 20px;
   }
+}
+
+@media (max-width: 380px) {
+  .brand-logo { font-size: 1.15rem; gap: 4px; }
+  .brand-logo .logo-sub { font-size: 0.72rem; }
+  .lang-switcher { padding: 2px 3px; }
+  .lang-btn { padding: 3px 6px; font-size: 0.72rem; }
+  .floating-consult-btn { padding: 7px 11px; font-size: 0.78rem; }
+}
+
+@media (max-width: 350px) {
+  .brand-logo { font-size: 1.05rem; }
+  .brand-logo .logo-sub { display: none; }
+  .lang-switcher { padding: 1px 3px; }
+  .lang-btn { padding: 2px 5px; font-size: 0.68rem; }
+  .floating-consult-btn { padding: 6px 9px; font-size: 0.74rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {
