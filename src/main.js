@@ -1,7 +1,8 @@
-// GODANI TOUR (고다니투어) Official Web Application Script
-// Optimized for Core Web Vitals, Smooth Interactions & Accessibility
+import { initI18n } from './i18n/index.js';
 
 document.addEventListener('DOMContentLoaded', () => {
+  // Initialize Multilingual (Korean / Japanese) System
+  initI18n();
 
   // =========================================================================
   // 1. Header Navbar Scroll Effect (Throttled with requestAnimationFrame)

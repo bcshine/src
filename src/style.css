@@ -290,6 +290,91 @@ img {
   background: var(--accent-navy-hover);
 }
 
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+/* Language Switcher Pill Toggle */
+.lang-switcher {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 5px;
+  background: rgba(15, 39, 68, 0.05);
+  border: 1px solid rgba(15, 39, 68, 0.12);
+  border-radius: var(--radius-pill);
+  gap: 2px;
+  user-select: none;
+  transition: all var(--transition-fast);
+}
+
+.lang-switcher:hover {
+  background: rgba(15, 39, 68, 0.08);
+  border-color: rgba(212, 175, 55, 0.4);
+}
+
+.lang-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: transparent;
+  border: none;
+  outline: none;
+  cursor: pointer;
+  padding: 5px 10px;
+  border-radius: var(--radius-pill);
+  font-family: var(--font-en);
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--text-sub);
+  transition: all var(--transition-fast);
+  line-height: 1;
+}
+
+.lang-btn .lang-flag {
+  font-size: 0.95rem;
+  line-height: 1;
+}
+
+.lang-btn .lang-text {
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+}
+
+.lang-btn:hover {
+  color: var(--accent-navy);
+}
+
+.lang-btn.active {
+  background: var(--accent-navy);
+  color: #ffffff;
+  box-shadow: 0 2px 6px rgba(15, 39, 68, 0.25);
+}
+
+.lang-btn.active .lang-flag {
+  transform: scale(1.05);
+}
+
+.lang-divider {
+  color: rgba(15, 39, 68, 0.25);
+  font-size: 0.72rem;
+  padding: 0 1px;
+  line-height: 1;
+}
+
+/* Japanese Typography Adjustments */
+html[lang="ja"] body {
+  font-family: 'Noto Sans JP', 'Noto Sans KR', sans-serif;
+  word-break: keep-all;
+}
+
+html[lang="ja"] .hero-title,
+html[lang="ja"] .section-title {
+  letter-spacing: -0.02em;
+}
+
 .mobile-nav-toggle {
   display: none;
   background: none;
@@ -2395,6 +2480,11 @@ img {
   .container { padding: 0 14px; }
   .section-title { font-size: 1.5rem; }
   .hero-title { font-size: 1.55rem; letter-spacing: -0.3px; }
+  
+  .lang-switcher { padding: 2px 4px; }
+  .lang-btn { padding: 3px 6px; font-size: 0.76rem; }
+  .lang-btn .lang-flag { font-size: 0.85rem; }
+  .nav-actions { gap: 8px; }
   
   .hero-stats-grid { 
     max-width: 100%; 
