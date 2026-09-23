@@ -49,6 +49,9 @@
 html {
   scroll-behavior: smooth;
   font-size: 16px;
+  overflow-x: hidden;
+  max-width: 100vw;
+  width: 100%;
 }
 
 body {
@@ -57,6 +60,9 @@ body {
   font-family: var(--font-family);
   line-height: 1.65;
   overflow-x: hidden;
+  max-width: 100vw;
+  width: 100%;
+  position: relative;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -1777,14 +1783,16 @@ html[lang="ja"] .section-title {
   position: fixed;
   bottom: 28px;
   right: 28px;
-  z-index: 999;
+  z-index: 9999;
   display: flex;
   flex-direction: column;
   gap: 10px;
   align-items: flex-end;
+  pointer-events: none;
 }
 
 .floating-consult-btn {
+  pointer-events: auto;
   display: inline-flex;
   align-items: center;
   gap: 9px;
@@ -1796,6 +1804,9 @@ html[lang="ja"] .section-title {
   transition: all var(--transition-normal);
   line-height: 1;
   user-select: none;
+  white-space: nowrap;
+  box-sizing: border-box;
+  max-width: calc(100vw - 32px);
 }
 
 /* KakaoTalk Button */
@@ -2347,21 +2358,26 @@ html[lang="ja"] .section-title {
   .nav-links {
     position: fixed;
     top: 65px;
-    right: -100%;
+    right: 0;
+    transform: translateX(100%);
+    visibility: hidden;
     width: 82%;
     max-width: 300px;
     height: calc(100vh - 65px);
     background: #ffffff;
     flex-direction: column;
     padding: 30px 24px;
-    transition: right var(--transition-normal);
+    transition: transform var(--transition-normal), visibility var(--transition-normal);
     border-left: 1px solid var(--border-color);
     box-shadow: var(--shadow-lg);
     gap: 20px;
     align-items: flex-start;
   }
 
-  .nav-links.active { right: 0; }
+  .nav-links.active {
+    transform: translateX(0);
+    visibility: visible;
+  }
   .nav-links .nav-kakao {
     width: 100%;
     justify-content: center;
@@ -2407,6 +2423,21 @@ html[lang="ja"] .section-title {
   .slide-title { font-size: 1.08rem; }
   .slide-desc { font-size: 0.8rem; }
 
+  /* Constrain floating badges inside card boundaries on mobile */
+  .badge-top-right {
+    top: -12px;
+    right: 4px;
+  }
+  .badge-bottom-left {
+    bottom: 10px;
+    left: 4px;
+  }
+  .founder-badge-card {
+    right: 8px;
+    bottom: -10px;
+    padding: 10px 16px;
+  }
+
   /* Lineup Tabs Horizontal Scroll */
   .lineup-tabs {
     overflow-x: auto;
@@ -2416,6 +2447,7 @@ html[lang="ja"] .section-title {
     gap: 8px;
     -webkit-overflow-scrolling: touch;
     scrollbar-width: none;
+    max-width: 100%;
   }
   .lineup-tabs::-webkit-scrollbar { display: none; }
   .tab-btn { flex-shrink: 0; padding: 9px 15px; font-size: 0.86rem; }
@@ -2430,9 +2462,15 @@ html[lang="ja"] .section-title {
   .feature-desc { font-size: 0.82rem; text-align: center; }
   .lineup-target { font-size: 0.82rem; padding: 8px 12px; }
 
-  /* Comparison Table */
-  .table-responsive { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
-  .comparison-table { min-width: 520px; text-align: center; }
+  /* Comparison Table Responsive Container */
+  .table-responsive { 
+    width: 100%; 
+    max-width: 100%;
+    overflow-x: auto; 
+    -webkit-overflow-scrolling: touch; 
+    box-sizing: border-box;
+  }
+  .comparison-table { min-width: 500px; text-align: center; }
   .comparison-table th, .comparison-table td { 
     padding: 12px 10px; 
     font-size: 0.84rem; 
@@ -2543,18 +2581,40 @@ html[lang="ja"] .section-title {
     padding-bottom: 78px;
   }
 
+  .footer-legal-bar {
+    gap: 8px 10px;
+    font-size: 0.8rem;
+    max-width: 100%;
+  }
+  .footer-info-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+    max-width: 100%;
+    word-break: keep-all;
+  }
+  .footer-info-row span {
+    max-width: 100%;
+    word-break: break-all;
+  }
+
   .floating-consult-group {
-    bottom: 14px;
-    right: 12px;
-    gap: 7px;
+    bottom: 16px;
+    right: 14px;
+    gap: 8px;
   }
   .floating-consult-btn {
-    padding: 8px 12px;
-    font-size: 0.8rem;
+    padding: 9px 13px;
+    font-size: 0.82rem;
+    gap: 7px;
+    white-space: nowrap;
+    box-sizing: border-box;
+    max-width: calc(100vw - 28px);
   }
   .floating-consult-btn svg {
-    width: 20px;
-    height: 20px;
+    width: 19px;
+    height: 19px;
+    flex-shrink: 0;
   }
 }
 
@@ -2563,7 +2623,22 @@ html[lang="ja"] .section-title {
   .brand-logo .logo-sub { font-size: 0.72rem; }
   .lang-switcher { padding: 2px 3px; }
   .lang-btn { padding: 3px 6px; font-size: 0.72rem; }
-  .floating-consult-btn { padding: 7px 11px; font-size: 0.78rem; }
+  .floating-consult-group {
+    bottom: 14px;
+    right: 10px;
+    gap: 7px;
+  }
+  .floating-consult-btn {
+    padding: 8px 11px;
+    font-size: 0.78rem;
+    gap: 6px;
+    max-width: calc(100vw - 20px);
+  }
+  .floating-consult-btn svg {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+  }
 }
 
 @media (max-width: 350px) {
@@ -2571,7 +2646,22 @@ html[lang="ja"] .section-title {
   .brand-logo .logo-sub { display: none; }
   .lang-switcher { padding: 1px 3px; }
   .lang-btn { padding: 2px 5px; font-size: 0.68rem; }
-  .floating-consult-btn { padding: 6px 9px; font-size: 0.74rem; }
+  .floating-consult-group {
+    bottom: 12px;
+    right: 8px;
+    gap: 6px;
+  }
+  .floating-consult-btn {
+    padding: 7px 9px;
+    font-size: 0.74rem;
+    gap: 5px;
+    max-width: calc(100vw - 16px);
+  }
+  .floating-consult-btn svg {
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
