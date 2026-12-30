@@ -2348,12 +2348,17 @@ html[lang="en"] .pnum {
   .hero-actions { 
     display: flex;
     justify-content: center; 
+    gap: 10px;
     margin-bottom: 24px;
     width: 100%;
   }
   .hero-actions .btn {
-    width: 100%;
-    max-width: 360px;
+    width: auto;
+    min-width: 210px;
+    max-width: 260px;
+    padding: 11px 24px;
+    font-size: 0.9rem;
+    border-radius: var(--radius-pill);
   }
   .hero-stats-grid { 
     width: 100%;
@@ -2460,11 +2465,44 @@ html[lang="en"] .pnum {
     text-align: center;
   }
   .hero-actions {
+    flex-direction: column;
+    align-items: center;
     justify-content: center;
+    gap: 9px;
+    margin-bottom: 22px;
   }
   .hero-actions .btn {
-    width: 100%;
-    max-width: 320px;
+    width: auto;
+    min-width: 205px;
+    max-width: 248px;
+    padding: 10px 22px;
+    font-size: 0.86rem;
+    font-weight: 700;
+    border-radius: var(--radius-pill);
+    gap: 6px;
+    letter-spacing: -0.01em;
+  }
+  .hero-actions .btn-primary {
+    background: linear-gradient(135deg, #fde068 0%, #f5c230 100%);
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.22);
+  }
+  .hero-actions .btn-kakao {
+    background: #FEE500;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.22);
+  }
+  .hero-actions .kakao-svg {
+    width: 16px;
+    height: 16px;
+  }
+  .chip-btn {
+    padding: 7px 12px;
+    font-size: 0.76rem;
+    border-radius: var(--radius-pill);
+  }
+  .chip-btn.active {
+    box-shadow: 0 2px 10px rgba(252, 211, 77, 0.28);
   }
   .hero-stats-grid { 
     max-width: 360px;
@@ -2550,16 +2588,39 @@ html[lang="en"] .pnum {
     padding: 24px 16px;
     gap: 16px;
     margin-top: 32px;
+    border: 1.5px solid #fcd34d;
   }
-  .btn-kakao { width: 100%; justify-content: center; }
+  .kakao-consult-banner .btn-kakao {
+    width: auto;
+    min-width: 205px;
+    max-width: 260px;
+    padding: 10px 22px;
+    font-size: 0.86rem;
+    font-weight: 700;
+    border-radius: var(--radius-pill);
+    justify-content: center;
+    box-shadow: 0 4px 12px rgba(254, 229, 0, 0.32);
+  }
+  .kakao-consult-banner .kakao-svg {
+    width: 17px;
+    height: 17px;
+  }
   .floating-consult-group {
-    bottom: 18px;
-    right: 14px;
-    gap: 8px;
+    bottom: 14px;
+    right: 12px;
+    gap: 6px;
   }
   .floating-consult-btn {
-    padding: 9px 15px;
-    font-size: 0.88rem;
+    padding: 7px 13px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    gap: 5px;
+    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.2);
+  }
+  .floating-consult-btn svg {
+    width: 15px;
+    height: 15px;
+    flex-shrink: 0;
   }
 
   /* Footer Mobile */
@@ -2654,21 +2715,21 @@ html[lang="en"] .pnum {
   }
 
   .floating-consult-group {
-    bottom: 16px;
-    right: 14px;
-    gap: 8px;
+    bottom: 12px;
+    right: 10px;
+    gap: 6px;
   }
   .floating-consult-btn {
-    padding: 9px 13px;
-    font-size: 0.82rem;
-    gap: 7px;
+    padding: 7px 12px;
+    font-size: 0.75rem;
+    gap: 5px;
     white-space: nowrap;
     box-sizing: border-box;
-    max-width: calc(100vw - 28px);
+    max-width: calc(100vw - 24px);
   }
   .floating-consult-btn svg {
-    width: 19px;
-    height: 19px;
+    width: 15px;
+    height: 15px;
     flex-shrink: 0;
   }
 }
@@ -2679,19 +2740,19 @@ html[lang="en"] .pnum {
   .lang-switcher { padding: 2px 3px; }
   .lang-btn { padding: 3px 6px; font-size: 0.72rem; }
   .floating-consult-group {
-    bottom: 14px;
-    right: 10px;
-    gap: 7px;
+    bottom: 10px;
+    right: 8px;
+    gap: 5px;
   }
   .floating-consult-btn {
-    padding: 8px 11px;
-    font-size: 0.78rem;
-    gap: 6px;
-    max-width: calc(100vw - 20px);
+    padding: 6px 10px;
+    font-size: 0.72rem;
+    gap: 4px;
+    max-width: calc(100vw - 16px);
   }
   .floating-consult-btn svg {
-    width: 18px;
-    height: 18px;
+    width: 14px;
+    height: 14px;
     flex-shrink: 0;
   }
 }
