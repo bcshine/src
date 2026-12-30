@@ -242,6 +242,7 @@ img {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 16px;
 }
 
 .brand-logo {
@@ -253,6 +254,8 @@ img {
   display: flex;
   align-items: center;
   gap: 6px;
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .logo-accent {
@@ -265,12 +268,18 @@ img {
   font-weight: 600;
   color: var(--accent-gold);
   margin-left: 4px;
+  white-space: nowrap;
+}
+
+.logo-sub:empty {
+  display: none;
 }
 
 .nav-links {
   display: flex;
   align-items: center;
-  gap: 28px;
+  gap: 24px;
+  flex-wrap: nowrap;
 }
 
 .nav-link {
@@ -278,6 +287,7 @@ img {
   font-weight: 600;
   color: var(--text-sub);
   transition: color var(--transition-fast);
+  white-space: nowrap;
 }
 
 .nav-link:hover {
@@ -300,6 +310,7 @@ img {
   display: flex;
   align-items: center;
   gap: 12px;
+  flex-shrink: 0;
 }
 
 /* Language Switcher Pill Toggle */
@@ -312,6 +323,7 @@ img {
   border-radius: var(--radius-pill);
   gap: 2px;
   user-select: none;
+  white-space: nowrap;
   transition: all var(--transition-fast);
 }
 
@@ -337,6 +349,7 @@ img {
   color: var(--text-sub);
   transition: all var(--transition-fast);
   line-height: 1;
+  white-space: nowrap;
 }
 
 .lang-btn .lang-text {
@@ -371,6 +384,30 @@ html[lang="ja"] body {
 html[lang="ja"] .hero-title,
 html[lang="ja"] .section-title {
   letter-spacing: -0.02em;
+}
+
+/* English Typography & Layout Adjustments */
+html[lang="en"] body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Noto Sans KR', sans-serif;
+}
+
+html[lang="en"] .hero-title {
+  font-size: 2.65rem;
+  line-height: 1.22;
+  letter-spacing: -0.03em;
+}
+
+html[lang="en"] .section-title {
+  letter-spacing: -0.02em;
+}
+
+html[lang="en"] .stat-label {
+  white-space: normal;
+  line-height: 1.25;
+}
+
+html[lang="en"] .pnum {
+  font-size: 1.65rem;
 }
 
 .mobile-nav-toggle {
@@ -1681,7 +1718,7 @@ html[lang="ja"] .section-title {
 }
 
 .faq-item.active .faq-answer {
-  max-height: 250px;
+  max-height: 450px;
   padding: 0 24px 22px 24px;
 }
 
@@ -2228,8 +2265,53 @@ html[lang="ja"] .section-title {
   display: none;
 }
 
+/* Intermediate Desktop Breakpoint for 3-Language Switcher + Nav */
+@media (max-width: 1180px) and (min-width: 993px) {
+  .brand-logo {
+    font-size: 1.22rem;
+  }
+  .nav-links {
+    gap: 14px;
+  }
+  .nav-link {
+    font-size: 0.86rem;
+  }
+  .lang-btn {
+    padding: 5px 9px;
+  }
+}
+
 /* Responsive Media Queries */
 @media (max-width: 992px) {
+  /* Tablet & Mobile Navigation Drawer */
+  .nav-links {
+    position: fixed;
+    top: 65px;
+    right: 0;
+    transform: translateX(100%);
+    visibility: hidden;
+    width: 82%;
+    max-width: 300px;
+    height: calc(100vh - 65px);
+    background: #ffffff;
+    flex-direction: column;
+    padding: 30px 24px;
+    transition: transform var(--transition-normal), visibility var(--transition-normal);
+    border-left: 1px solid var(--border-color);
+    box-shadow: var(--shadow-lg);
+    gap: 20px;
+    align-items: flex-start;
+  }
+
+  .nav-links.active {
+    transform: translateX(0);
+    visibility: visible;
+  }
+  .mobile-nav-toggle { display: flex; }
+
+  html[lang="en"] .hero-title {
+    font-size: 2.05rem;
+  }
   .section { padding: 70px 0; }
   .hero-section { 
     padding-top: 110px; 
@@ -2354,38 +2436,6 @@ html[lang="ja"] .section-title {
   .section-title { font-size: 1.75rem; text-align: center; }
   .section-desc { font-size: 0.94rem; text-align: center; }
 
-  /* Mobile Navigation Drawer */
-  .nav-links {
-    position: fixed;
-    top: 65px;
-    right: 0;
-    transform: translateX(100%);
-    visibility: hidden;
-    width: 82%;
-    max-width: 300px;
-    height: calc(100vh - 65px);
-    background: #ffffff;
-    flex-direction: column;
-    padding: 30px 24px;
-    transition: transform var(--transition-normal), visibility var(--transition-normal);
-    border-left: 1px solid var(--border-color);
-    box-shadow: var(--shadow-lg);
-    gap: 20px;
-    align-items: flex-start;
-  }
-
-  .nav-links.active {
-    transform: translateX(0);
-    visibility: visible;
-  }
-  .nav-links .nav-kakao {
-    width: 100%;
-    justify-content: center;
-    margin-top: 10px;
-    padding: 12px 20px !important;
-  }
-  .mobile-nav-toggle { display: flex; }
-
   /* Hero Section */
   .hero-section { 
     padding-top: 90px; 
@@ -2398,6 +2448,10 @@ html[lang="ja"] .section-title {
     line-height: 1.35; 
     letter-spacing: -0.5px;
     text-align: center;
+  }
+  html[lang="en"] .hero-title {
+    font-size: 1.68rem;
+    line-height: 1.28;
   }
   .hero-description { 
     font-size: 0.94rem; 
@@ -2568,6 +2622,7 @@ html[lang="ja"] .section-title {
 
   .proof-numbers-grid { grid-template-columns: repeat(2, 1fr); gap: 8px; }
   .pnum { font-size: 1.45rem; }
+  html[lang="en"] .pnum { font-size: 1.22rem; }
   .pdesc { font-size: 0.74rem; }
   .proof-num-card { padding: 14px 6px; }
 

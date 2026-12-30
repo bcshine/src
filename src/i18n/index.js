@@ -2,11 +2,20 @@
 import { translations } from './translations.js';
 
 const STORAGE_KEY = 'godani_preferred_lang';
+const SUPPORTED_LANGS = ['ko', 'en', 'ja'];
 
 export function getInitialLanguage() {
   try {
+    const params = new URLSearchParams(window.location.search);
+    const queryLang = (params.get('lang') || '').toLowerCase();
+    if (SUPPORTED_LANGS.includes(queryLang)) return queryLang;
+  } catch (e) {
+    // ignore
+  }
+
+  try {
     const saved = localStorage.getItem(STORAGE_KEY);
-    if (saved === 'ko' || saved === 'ja') return saved;
+    if (SUPPORTED_LANGS.includes(saved)) return saved;
   } catch (e) {
     // ignore
   }
@@ -14,6 +23,7 @@ export function getInitialLanguage() {
   // Check browser language
   const navLang = (navigator.language || navigator.userLanguage || '').toLowerCase();
   if (navLang.startsWith('ja')) return 'ja';
+  if (navLang.startsWith('en')) return 'en';
   return 'ko';
 }
 
@@ -84,7 +94,7 @@ function initDOMCache() {
 }
 
 export function setLanguage(lang, forceUpdate = false) {
-  if (lang !== 'ko' && lang !== 'ja') return;
+  if (!SUPPORTED_LANGS.includes(lang)) return;
   const isLanguageChanged = lang !== currentLang;
   currentLang = lang;
 

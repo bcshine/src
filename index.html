@@ -78,22 +78,20 @@
         <a href="#founder" class="nav-link" data-i18n="nav.founder">대표 소개</a>
         <a href="#proof" class="nav-link" data-i18n="nav.proof">신뢰 증거</a>
         <a href="#faq" class="nav-link" data-i18n="nav.faq">자주 묻는 질문</a>
-        <a href="https://pf.kakao.com/_xfxbkxaX/chat" target="_blank" rel="noopener noreferrer" class="nav-link nav-kakao">
-          <svg class="kakao-svg" viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
-            <path d="M12 3C6.477 3 2 6.477 2 10.771c0 2.766 1.848 5.19 4.636 6.545-.2.748-.737 2.723-.847 3.153-.133.525.192.518.406.377.168-.112 2.658-1.815 3.738-2.553.673.094 1.364.143 2.067.143 5.523 0 10-3.477 10-7.771C22 6.477 17.523 3 12 3z"/>
-          </svg>
-          <span data-i18n="nav.consultBtn">카톡 1:1 상담</span>
-        </a>
       </nav>
 
       <div class="nav-actions">
         <!-- Language Switcher -->
-        <div class="lang-switcher" id="lang-switcher" role="group" aria-label="언어 선택 / 言語選択">
-          <button type="button" class="lang-btn active" data-lang="ko" aria-label="한국어" aria-pressed="true">
+        <div class="lang-switcher" id="lang-switcher" role="group" aria-label="언어 선택 / Language / 言語選択">
+          <button type="button" class="lang-btn active" data-lang="ko" aria-label="한국어" title="한국어" aria-pressed="true">
             <span class="lang-text">KR</span>
           </button>
           <span class="lang-divider">/</span>
-          <button type="button" class="lang-btn" data-lang="ja" aria-label="日本語" aria-pressed="false">
+          <button type="button" class="lang-btn" data-lang="en" aria-label="English" title="English" aria-pressed="false">
+            <span class="lang-text">EN</span>
+          </button>
+          <span class="lang-divider">/</span>
+          <button type="button" class="lang-btn" data-lang="ja" aria-label="日本語" title="日本語" aria-pressed="false">
             <span class="lang-text">JP</span>
           </button>
         </div>
@@ -729,27 +727,27 @@
         <div class="gallery-grid" id="gallery-grid">
           <div class="gallery-item" data-src="/images/gallery-1.webp">
             <img src="/images/gallery-1-thumb.webp" alt="고다니투어 현장 1" width="500" height="231" loading="lazy" decoding="async">
-            <div class="gallery-hover"><span>🔍 크게 보기</span></div>
+            <div class="gallery-hover"><span data-i18n="proof.gallery_zoom">🔍 크게 보기</span></div>
           </div>
           <div class="gallery-item" data-src="/images/gallery-2.webp">
             <img src="/images/gallery-2-thumb.webp" alt="고다니투어 현장 2" width="500" height="231" loading="lazy" decoding="async">
-            <div class="gallery-hover"><span>🔍 크게 보기</span></div>
+            <div class="gallery-hover"><span data-i18n="proof.gallery_zoom">🔍 크게 보기</span></div>
           </div>
           <div class="gallery-item" data-src="/images/gallery-3.webp">
             <img src="/images/gallery-3-thumb.webp" alt="고다니투어 현장 3" width="500" height="231" loading="lazy" decoding="async">
-            <div class="gallery-hover"><span>🔍 크게 보기</span></div>
+            <div class="gallery-hover"><span data-i18n="proof.gallery_zoom">🔍 크게 보기</span></div>
           </div>
           <div class="gallery-item" data-src="/images/gallery-4.webp">
             <img src="/images/gallery-4-thumb.webp" alt="고다니투어 현장 4" width="500" height="231" loading="lazy" decoding="async">
-            <div class="gallery-hover"><span>🔍 크게 보기</span></div>
+            <div class="gallery-hover"><span data-i18n="proof.gallery_zoom">🔍 크게 보기</span></div>
           </div>
           <div class="gallery-item" data-src="/images/gallery-5.webp">
             <img src="/images/gallery-5-thumb.webp" alt="고다니투어 현장 5" width="500" height="231" loading="lazy" decoding="async">
-            <div class="gallery-hover"><span>🔍 크게 보기</span></div>
+            <div class="gallery-hover"><span data-i18n="proof.gallery_zoom">🔍 크게 보기</span></div>
           </div>
           <div class="gallery-item" data-src="/images/gallery-6.webp">
             <img src="/images/gallery-6-thumb.webp" alt="고다니투어 현장 6" width="278" height="500" loading="lazy" decoding="async">
-            <div class="gallery-hover"><span>🔍 크게 보기</span></div>
+            <div class="gallery-hover"><span data-i18n="proof.gallery_zoom">🔍 크게 보기</span></div>
           </div>
         </div>
       </div>
@@ -864,31 +862,31 @@
       <!-- Business & Customer Support Info -->
       <div class="footer-body">
         <div class="footer-info-row">
-          <span><strong>상호:</strong> <span data-i18n="footer.company_name">고다니(Godani)투어</span></span>
+          <span><strong data-i18n="footer.lbl_company">상호:</strong> <span data-i18n="footer.company_name">고다니(Godani)투어</span></span>
           <span class="sep">|</span>
-          <span><strong>대표자명:</strong> <span data-i18n="footer.ceo">송민우</span></span>
+          <span><strong data-i18n="footer.lbl_ceo">대표자명:</strong> <span data-i18n="footer.ceo">송민우</span></span>
           <span class="sep">|</span>
-          <span><strong>사업자등록번호:</strong> 450-40-01272</span>
+          <span><strong data-i18n="footer.lbl_biz_num">사업자등록번호:</strong> <span data-i18n="footer.biz_num">450-40-01272</span></span>
           <span class="sep">|</span>
-          <span><strong>관광사업 등록번호:</strong> 종합여행업 26004 2025 000003</span>
+          <span><strong data-i18n="footer.lbl_tour_reg">관광사업 등록번호:</strong> <span data-i18n="footer.tour_reg">종합여행업 26004 2025 000003</span></span>
           <span class="sep">|</span>
-          <span><strong>통신판매업 신고번호:</strong> 2025-대구수성구-0871</span>
+          <span><strong data-i18n="footer.lbl_mail_order">통신판매업 신고번호:</strong> <span data-i18n="footer.mail_order">2025-대구수성구-0871</span></span>
         </div>
 
         <div class="footer-info-row">
-          <span><strong>사업장 소재지:</strong> <span data-i18n="footer.address">대구 수성구 동대구로 95 108동 B1 아고라11호</span></span>
+          <span><strong data-i18n="footer.lbl_address">사업장 소재지:</strong> <span data-i18n="footer.address">대구 수성구 동대구로 95 108동 B1 아고라11호</span></span>
           <span class="sep">|</span>
-          <span><strong>대표 연락처:</strong> <a href="tel:01021732707" class="footer-link">010-2173-2707</a></span>
+          <span><strong data-i18n="footer.lbl_tel">대표 연락처:</strong> <a href="tel:01021732707" class="footer-link" data-i18n="footer.tel">010-2173-2707</a></span>
           <span class="sep">|</span>
-          <span><strong>대표 이메일:</strong> <a href="mailto:daifudaniel@naver.com" class="footer-link">daifudaniel@naver.com</a></span>
+          <span><strong data-i18n="footer.lbl_email">대표 이메일:</strong> <a href="mailto:daifudaniel@naver.com" class="footer-link">daifudaniel@naver.com</a></span>
         </div>
 
         <div class="footer-info-row">
-          <span><strong>상담 가능 시간:</strong> <span data-i18n="footer.hours">09:00 ~ 18:00 (연중무휴 대표 직접 상담)</span></span>
+          <span><strong data-i18n="footer.lbl_hours">상담 가능 시간:</strong> <span data-i18n="footer.hours">09:00 ~ 18:00 (연중무휴 대표 직접 상담)</span></span>
           <span class="sep">|</span>
-          <span><strong>상담 채널:</strong> <a href="https://pf.kakao.com/_xfxbkxaX/chat" target="_blank" rel="noopener noreferrer" class="footer-kakao-link" data-i18n="footer.consult_channel">카카오톡 1:1 대표 상담 (채널 바로가기)</a></span>
+          <span><strong data-i18n="footer.lbl_consult">상담 채널:</strong> <a href="https://pf.kakao.com/_xfxbkxaX/chat" target="_blank" rel="noopener noreferrer" class="footer-kakao-link" data-i18n="footer.consult_channel">카카오톡 1:1 대표 상담 (채널 바로가기)</a></span>
           <span class="sep">|</span>
-          <span><strong>신뢰 보증 정보:</strong> <span data-i18n="footer.guarantee_info">영업보증보험 / 기획여행 보증보험 가입 (2.5억원 서울보증보험 가입)</span></span>
+          <span><strong data-i18n="footer.lbl_guarantee">신뢰 보증 정보:</strong> <span data-i18n="footer.guarantee_info">영업보증보험 / 기획여행 보증보험 가입 (2.5억원 서울보증보험 가입)</span></span>
         </div>
       </div>
 
@@ -937,7 +935,7 @@
         <h3 id="modal-privacy-title" data-i18n="modals.privacy_title">개인정보처리방침</h3>
         <button type="button" class="policy-modal-close" aria-label="닫기">&times;</button>
       </div>
-      <div class="policy-modal-body">
+      <div class="policy-modal-body" data-i18n-html="modals.privacy_body">
         <p class="policy-intro">고다니(Godani)투어(이하 '회사')는 고객님의 개인정보를 소중하게 생각하며, 「개인정보 보호법」 및 관계 법령을 준수합니다.</p>
         
         <h4>1. 개인정보의 수집 및 이용 목적</h4>
@@ -977,7 +975,7 @@
         <h3 id="modal-terms-title" data-i18n="modals.terms_title">이용약관 및 국외여행 표준약관</h3>
         <button type="button" class="policy-modal-close" aria-label="닫기">&times;</button>
       </div>
-      <div class="policy-modal-body">
+      <div class="policy-modal-body" data-i18n-html="modals.terms_body">
         <p class="policy-intro">본 약관은 공정거래위원회 표준약관(제10021호 국외여행표준약관)을 준수하며, 고다니(Godani)투어와 여행자 간의 권리와 의무를 규정합니다.</p>
         
         <h4>제1조 (목적)</h4>

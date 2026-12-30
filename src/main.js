@@ -1,7 +1,7 @@
 import { initI18n } from './i18n/index.js';
 
 document.addEventListener('DOMContentLoaded', () => {
-  // Initialize Multilingual (Korean / Japanese) System
+  // Initialize Multilingual (Korean / English / Japanese) System
   initI18n();
 
   // =========================================================================
@@ -54,6 +54,11 @@ document.addEventListener('DOMContentLoaded', () => {
   // 2. Animated Number Counters on Scroll (IntersectionObserver)
   // =========================================================================
   const animatedNumbers = document.querySelectorAll('.stat-number[data-target], .pnum');
+  let langGeneration = 0;
+
+  window.addEventListener('godani-lang-changed', () => {
+    langGeneration += 1;
+  });
   
   if ('IntersectionObserver' in window && animatedNumbers.length > 0) {
     const numberObserver = new IntersectionObserver((entries, observer) => {
@@ -64,11 +69,13 @@ document.addEventListener('DOMContentLoaded', () => {
           if (rawTarget) {
             const target = parseInt(rawTarget, 10);
             if (!isNaN(target)) {
+              const startGen = langGeneration;
               const duration = 1200;
               const startTime = performance.now();
               const suffix = el.textContent.replace(/[0-9]/g, '');
 
               const updateCount = (currentTime) => {
+                if (langGeneration !== startGen) return;
                 const elapsed = currentTime - startTime;
                 const progress = Math.min(elapsed / duration, 1);
                 // Ease out exponential curve for smooth deceleration

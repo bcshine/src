@@ -1,5 +1,5 @@
-// GODANI TOUR Multilingual Dictionary (Korean & Japanese)
-// High-grade, culturally adapted translation for Japanese tourists & VIPs
+// GODANI TOUR Multilingual Dictionary (Korean, English, Japanese)
+// High-grade, culturally adapted translations for global & VIP travelers
 
 export const translations = {
   ko: {
@@ -182,12 +182,12 @@ export const translations = {
       quote: '"대표님, 그럼 저와 같이 가주시면 안 될까요?"',
       p2: "그 한마디로 시작되었습니다. 고다니투어는 손님만 비행기에 보내지 않고, 대표가 직접 기획하고 공항부터 끝까지 동행합니다.",
       roles_title: "대표 1인이 직접 수행하는 6가지 필수 기능",
-      role1: "📝 기획 (직접 설계)",
-      role2: "💬 컨설팅 (즉문즉답)",
-      role3: "🚩 인솔 (공항부터 동행)",
-      role4: "🗣️ 가이드 (전문 해설)",
-      role5: "✨ VIP의전 (전용 의전케어)",
-      role6: "🩺 건강케어 (중의사 케어)",
+      role1: "📝 <strong>기획</strong> (직접 설계)",
+      role2: "💬 <strong>컨설팅</strong> (즉문즉답)",
+      role3: "🚩 <strong>인솔</strong> (공항부터 동행)",
+      role4: "🗣️ <strong>가이드</strong> (전문 해설)",
+      role5: "✨ <strong>VIP의전</strong> (전용 의전케어)",
+      role6: "🩺 <strong>건강케어</strong> (중의사 케어)",
       roles_note: "※ 외주 하청이 일절 없으므로 책임을 다른 사람에게 미루지 않습니다."
     },
     proof: {
@@ -235,6 +235,17 @@ export const translations = {
       privacy_btn: "개인정보처리방침",
       terms_btn: "이용약관 및 국외여행 표준약관",
       business_check: "사업자정보확인",
+      lbl_company: "상호:",
+      lbl_ceo: "대표자명:",
+      lbl_biz_num: "사업자등록번호:",
+      lbl_tour_reg: "관광사업 등록번호:",
+      lbl_mail_order: "통신판매업 신고번호:",
+      lbl_address: "사업장 소재지:",
+      lbl_tel: "대표 연락처:",
+      lbl_email: "대표 이메일:",
+      lbl_hours: "상담 가능 시간:",
+      lbl_consult: "상담 채널:",
+      lbl_guarantee: "신뢰 보증 정보:",
       company_name: "고다니(Godani)투어",
       ceo: "송민우",
       biz_num: "450-40-01272",
@@ -251,7 +262,46 @@ export const translations = {
     },
     modals: {
       privacy_title: "개인정보처리방침",
+      privacy_body: `<p class="policy-intro">고다니(Godani)투어(이하 '회사')는 고객님의 개인정보를 소중하게 생각하며, 「개인정보 보호법」 및 관계 법령을 준수합니다.</p>
+        <h4>1. 개인정보의 수집 및 이용 목적</h4>
+        <ul>
+          <li>여행 상품 예약, 상담, 일정 기획 및 계약 이행</li>
+          <li>항공권 및 숙박 예약, 여행자 보험 가입, 출입국 수속 대행</li>
+          <li>고객 상담 응대, 긴급 연락 및 공지사항 전달</li>
+        </ul>
+        <h4>2. 수집하는 개인정보 항목</h4>
+        <ul>
+          <li><strong>필수항목:</strong> 성명(국문/영문), 연락처(휴대전화), 이메일, 생년월일, 여권번호 및 만료일(해외여행 시)</li>
+          <li><strong>선택항목:</strong> 건강 상태 및 식습관(웰니스 맞춤 케어용)</li>
+        </ul>
+        <h4>3. 개인정보의 보유 및 이용 기간</h4>
+        <p>원칙적으로 개인정보 수집 및 이용 목적이 달성된 후에는 해당 정보를 지체 없이 파기합니다. 단, 전자상거래 등에서의 소비자보호에 관한 법률 등 관계 법령에 따라 보존할 필요가 있는 경우 해당 법령이 정한 기간 동안 보관합니다.</p>
+        <ul>
+          <li>계약 또는 청약철회 등에 관한 기록: 5년</li>
+          <li>대금결제 및 재화 등의 공급에 관한 기록: 5년</li>
+          <li>소비자의 불만 또는 분쟁처리에 관한 기록: 3년</li>
+        </ul>
+        <h4>4. 개인정보 보호책임자</h4>
+        <p><strong>책임자:</strong> 송민우 대표 | <strong>연락처:</strong> 010-2173-2707 | <strong>이메일:</strong> daifudaniel@naver.com</p>`,
       terms_title: "이용약관 및 국외여행 표준약관",
+      terms_body: `<p class="policy-intro">본 약관은 공정거래위원회 표준약관(제10021호 국외여행표준약관)을 준수하며, 고다니(Godani)투어와 여행자 간의 권리와 의무를 규정합니다.</p>
+        <h4>제1조 (목적)</h4>
+        <p>본 약관은 고다니(Godani)투어(이하 '당사')와 여행계약을 체결한 여행자 간의 권리, 의무 및 책임사항을 규정함을 목적으로 합니다.</p>
+        <h4>제2조 (3無 약속 및 투명한 정가제)</h4>
+        <p>당사는 고객에게 강요되는 현지 옵션, 가이드/기사 팁, 의무 쇼핑(3無)을 일절 배제하며, 계약 시 확정된 금액 이외의 추가 비용을 요구하지 않습니다.</p>
+        <h4>제3조 (신뢰 보증 및 손해배상)</h4>
+        <p>당사는 관광진흥법에 따라 여행 중 발생할 수 있는 사고 및 손해에 대비하여 <strong>2.5억원 규모의 영업보증보험 및 기획여행 보증보험(서울보증보험)</strong>에 가입되어 있습니다.</p>
+        <h4>제4조 (계약 체결 및 취소/환불 규정)</h4>
+        <p>여행 출발 전 계약 해제 및 취소 시 공정거래위원회 고시 소비자분쟁해결기준 및 국외여행 표준약관에 의거하여 취소 수수료가 적용됩니다.</p>
+        <ul>
+          <li>여행출발 30일 전까지 통보 시: 계약금 전액 환급</li>
+          <li>여행출발 20일 전까지 통보 시: 여행경비의 10% 배상</li>
+          <li>여행출발 10일 전까지 통보 시: 여행경비의 15% 배상</li>
+          <li>여행출발 8일 전까지 통보 시: 여행경비의 20% 배상</li>
+          <li>여행출발 1일 전까지 통보 시: 여행경비의 30% 배상</li>
+          <li>여행출발 당일 통보 시: 여행경비의 50% 배상</li>
+        </ul>
+        <p class="policy-note">* 맞춤형 항공권 및 전용 숙소 등 특약이 적용되는 상품의 경우 별도 특약 취소 규정이 사전 고지 및 적용될 수 있습니다.</p>`,
       confirm_btn: "확인"
     },
     floating: {
@@ -259,6 +309,316 @@ export const translations = {
       lineText: "LINE 1:1 상담",
       kakaoAria: "카카오톡 1:1 상담하기",
       lineAria: "라인(LINE) 1:1 상담하기"
+    }
+  },
+
+  en: {
+    meta: {
+      title: "GODANI TOUR — Founder-Escorted Bespoke Purpose Travel",
+      description: "Ordinary agencies send guests away. At GODANI TOUR, our founder travels with you from departure to return. 3-Zero Guarantee (0% forced options, 0 tips, 0 shopping), 63 countries & 600+ flights of firsthand mastery, personally led by a licensed TCM doctor & former academy director."
+    },
+    nav: {
+      brandSub: "",
+      essence: "Philosophy",
+      contrast: "3-Zero Promise",
+      lineup: "5 Signature Tours",
+      founder: "Founder",
+      proof: "Track Record",
+      faq: "FAQ",
+      consultBtn: "1:1 Inquiry"
+    },
+    hero: {
+      title: 'With GODANI TOUR, <br class="mobile-break"><span class="highlight-gold">Our Founder Travels</span> With You.',
+      description: '63 Countries Explored · 600+ Flights of Know-How<br>From bespoke planning & escort to guiding & wellness care—<br>a journey defined by firsthand mastery.',
+      btnLineup: "Explore 5 Signature Tours",
+      btnConsult: "1:1 Private Inquiry",
+      stat1_num: "63",
+      stat1_lbl: "Countries Visited",
+      stat2_num: "600+",
+      stat2_lbl: "Flights Logged",
+      stat3_num: "9",
+      stat3_lbl: "Visited 10+ Times",
+      stat4_num: "100%",
+      stat4_lbl: "CEO-Escorted"
+    },
+    showcase: {
+      badge1_title: "Personally Led by Our CEO",
+      badge1_desc: "100% Planning · Escort · Guiding · Wellness",
+      badge2_title: "3-Zero Guarantee",
+      badge2_desc: "Pre-departure price is final",
+      slide1_tag: "✈️ SIGNATURE DIRECT ESCORT",
+      slide1_title: "Escorted by a Founder Who Flies Every 3 Days",
+      slide1_desc: "From departure gate to arrival home, we travel beside you with zero outsourcing.",
+      slide2_tag: "🎓 GLOBAL VISION & MOTIVATION",
+      slide2_title: "Elite University Tours That Inspire Young Minds",
+      slide2_desc: "1:1 life mentoring and vision coaching by our founder, a former academy director.",
+      slide3_tag: "🩺 MEDICAL & WELLNESS CARE",
+      slide3_title: "Health Care & Anti-Aging Led by a Licensed TCM Doctor",
+      slide3_desc: "Safe luxury medical & spa journeys with continuous vitality and pulse monitoring.",
+      slide4_tag: "👑 PRIVATE LUXURY BESPOKE",
+      slide4_title: "100% Tailored VIP Bespoke Journeys for One Party Only",
+      slide4_desc: "Private chauffeur vehicles and exclusive off-the-beaten-path access.",
+      slide5_tag: "🍃 GOURMET & HEALING JOURNEY",
+      slide5_title: "Hidden Local Gastronomy Across 9 Countries Visited 10+ Times",
+      slide5_desc: "Restorative culinary ingredients and unhurried slow-travel rejuvenation.",
+      chip0: "CEO Escort",
+      chip1: "Elite Univ.",
+      chip2: "Medical Spa",
+      chip3: "Private VIP",
+      chip4: "Gourmet & Zen"
+    },
+    essence: {
+      subtitle: "BRAND ESSENCE",
+      title: 'Everything About Travel, <span class="highlight-gold">Answered Instantly</span>',
+      desc: 'We ask "Why are you traveling?" before "Where should we go?"<br>GODANI TOUR crafts purpose-driven journeys and stays with you every step of the way.',
+      card1_title: "Purpose-First Journeys",
+      card1_desc: "Beyond generic sightseeing—we design clear, transformative themes across elite education, medical wellness, K-Culture, and private retreats.",
+      card2_badge: "CORE VALUE",
+      card2_title: "Airport-to-Airport CEO Escort",
+      card2_desc: "We don't simply send you off. The founder who designed your itinerary accompanies you personally from departure to safe return.",
+      card3_title: "Instant On-Site Expertise",
+      card3_desc: 'You will never hear "I will check and get back to you." Backed by 63 countries of real experience, every question is answered on the spot.'
+    },
+    contrast: {
+      subtitle: "WHY GODANI TOUR?",
+      title: 'Standard Agencies vs <span class="highlight-gold">GODANI TOUR</span>',
+      desc: "Our uncompromising standard: choosing accountability over margins, and true essence over add-ons.",
+      hint: "👉 Scroll horizontally to view the full comparison",
+      th_item: "Comparison",
+      th_std: "Standard Travel Agency",
+      th_godani: "GODANI TOUR",
+      r1_cat: "What They Offer",
+      r1_std: "Cookie-cutter sightseeing packages",
+      r1_godani: "Purpose-driven journeys & true companionship",
+      r2_cat: "Who Leads On-Site",
+      r2_std: "Outsourced local subcontracted guides",
+      r2_godani: "Our founder personally escorts the entire trip",
+      r3_cat: "When Service Ends",
+      r3_std: "At departure (airport send-off)",
+      r3_godani: "When you arrive safely back home",
+      r4_cat: "Pricing & Margins",
+      r4_std: "Forced options · tips · shopping commissions",
+      r4_godani: "Transparent all-inclusive fee only (3-Zero Policy)",
+      r5_cat: "Unexpected Issues",
+      r5_std: "Left to local guide / delayed HQ response",
+      r5_godani: "Founder's instant decisions & 24/7 expert care",
+      banner_badge: "ZERO NO'S",
+      banner_title: "Promise 1. Never a single unexpected expense on the road.",
+      no1_title: "ZERO Options",
+      no1_desc: "No surprise add-on excursions or hidden local charges",
+      no2_title: "ZERO Tips",
+      no2_desc: "No awkward cash tip demands for guides or drivers",
+      no3_title: "ZERO Shopping",
+      no3_desc: "No time-wasting mandatory duty-free or souvenir stops",
+      footnote: '💡 <strong>Your confirmed pre-departure price is the final price.</strong> Backed not just by words, but by complete cost transparency.'
+    },
+    lineup: {
+      subtitle: "SPECIALIZED LINEUPS",
+      title: 'Purpose-Driven <span class="highlight-gold">5 Signature Tours</span>',
+      desc: "Every itinerary begins with a clear purpose. Discover five signature experiences designed and escorted personally by our founder.",
+      tab_univ: "Elite Univ. & Tech",
+      tab_medical: "Medical & Beauty",
+      tab_kculture: "K-Culture",
+      tab_luxury: "Private Luxury",
+      tab_wellness: "Gourmet & Wellness",
+      // Tab 1
+      tab1_tag: "Purpose: Motivation & Future Vision",
+      tab1_cat: "LINE 01",
+      tab1_title: "Elite University & Global Tech Tours",
+      tab1_summary: "Deep motivational insights from our founder, a former academy director—a turning-point journey that transforms how students see their future.",
+      tab1_f1_title: "World-Class Universities & Innovators",
+      tab1_f1_desc: "Go beyond campus walks with current-student mentoring and live missions",
+      tab1_f2_title: "Dedicated Motivational Coaching",
+      tab1_f2_desc: "1:1 life mentoring sessions that awaken each student's potential",
+      tab1_f3_title: "Lasting Impact Beyond the Trip",
+      tab1_f3_desc: "Proven shifts in study habits, confidence, and independence long after returning",
+      tab1_target: "Students (elementary to university) and parents seeking a spark of vision for their children",
+      // Tab 2
+      tab2_tag: "Purpose: Anti-Aging & Holistic Health",
+      tab2_cat: "LINE 02",
+      tab2_title: "Medical & Beauty Wellness Tours",
+      tab2_summary: "Personally escorted by a licensed TCM doctor, pairing vetted top-tier medical aesthetics and anti-aging care with restorative luxury.",
+      tab2_f1_title: "TCM Doctor-Guided Wellness Care",
+      tab2_f1_desc: "Continuous vitality and pulse checks with attentive personal care throughout",
+      tab2_f2_title: "Premier Medical & Aesthetic Clinics",
+      tab2_f2_desc: "Curated partnerships with trusted, high-end clinics and luxury spas",
+      tab2_f3_title: "Safety-First Unhurried Pacing",
+      tab2_f3_desc: "Private restorative routing designed for comfort without physical strain",
+      tab2_target: "VVIP guests seeking structured medical beauty care and serene recovery",
+      // Tab 3
+      tab3_tag: "Purpose: Exclusive K-Culture Immersion",
+      tab3_cat: "LINE 03",
+      tab3_title: "Exclusive K-Culture Private Tours",
+      tab3_summary: "Far removed from crowded group tours—experience the timeless elegance of Korean heritage alongside cutting-edge contemporary culture.",
+      tab3_f1_title: "Private VIP Cultural Venues",
+      tab3_f1_desc: "Exclusive reservations and curated access away from standard tourist crowds",
+      tab3_f2_title: "Deep Historical & Cultural Storytelling",
+      tab3_f2_desc: "Cross-cultural commentary enriched by firsthand travel across 63 countries",
+      tab3_f3_title: "K-POP, K-Beauty & Fine Gastronomy",
+      tab3_f3_desc: "A refined blend of modern Korean trends and authentic heritage",
+      tab3_target: "International VIP visitors and discerning travelers seeking authentic Korea",
+      // Tab 4
+      tab4_tag: "Purpose: 100% Bespoke High-End Travel",
+      tab4_cat: "LINE 04",
+      tab4_title: "Private Luxury Bespoke Journeys",
+      tab4_summary: "Crafted exclusively for a single party. From custom itinerary design and private chauffeur vehicles to discreet VIP protocol.",
+      tab4_f1_title: "100% Private & Exclusive",
+      tab4_f1_desc: "Dedicated solely to your family or group with zero outside guests",
+      tab4_f2_title: "Direct CEO Protocol & Chauffeur Service",
+      tab4_f2_desc: "Seamless, comfortable travel in dedicated premium vehicles",
+      tab4_f3_title: "Real-Time Bespoke Flexibility",
+      tab4_f3_desc: "Effortless on-site adjustments tailored to your energy, mood, and weather",
+      tab4_target: "Private family gatherings, corporate executives, and VIP business delegations",
+      // Tab 5
+      tab5_tag: "Purpose: Healing & Curated Gastronomy",
+      tab5_cat: "LINE 05",
+      tab5_title: "Gourmet & Wellness Healing Tours",
+      tab5_summary: "Culinary secrets from 9 countries visited over 10 times each—savor pure, restorative ingredients and unhurried rejuvenation.",
+      tab5_f1_title: "Vetted Authentic Dining Gems",
+      tab5_f1_desc: "Deeply rooted local culinary masters rather than tourist-trap restaurants",
+      tab5_f2_title: "Mind-Body Wellness Gastronomy",
+      tab5_f2_desc: "Nourishing, digestion-friendly menus informed by global wellness expertise",
+      tab5_f3_title: "True Slow-Travel Rhythm",
+      tab5_f3_desc: "Designed around deep rest and renewal rather than rushing through checklists",
+      tab5_target: "Discerning travelers seeking stress relief, fine gastronomy, and true restoration",
+      targetLabel: "Recommended For:"
+    },
+    founder: {
+      badge_num: "600+",
+      badge_text: "Flights Logged · Flying Every 3 Days",
+      subtitle: "FOUNDER'S STORY",
+      title: '"People began asking me:<br><span class="highlight-gold">\'Couldn\'t you just come with us?\'</span>"',
+      p1: "With 600+ flights across 63 countries, I answered every travel question immediately from firsthand experience. Then one day, a client asked:",
+      quote: '"Then would you travel alongside us yourself?"',
+      p2: "That single question started it all. At GODANI TOUR, we never simply put guests on a plane—our founder personally plans the journey and accompanies you from departure to safe return.",
+      roles_title: "6 Essential Roles Performed Directly by Our Founder",
+      role1: "📝 <strong>Planning</strong> (Bespoke Design)",
+      role2: "💬 <strong>Consulting</strong> (Instant Q&A)",
+      role3: "🚩 <strong>Escort</strong> (Airport-to-Airport)",
+      role4: "🗣️ <strong>Guiding</strong> (Expert Commentary)",
+      role5: "✨ <strong>VIP Protocol</strong> (Dedicated Care)",
+      role6: "🩺 <strong>Wellness</strong> (TCM Doctor Care)",
+      roles_note: "* With zero outsourcing or subcontracting, accountability is never passed to anyone else."
+    },
+    proof: {
+      subtitle: "PROOFS & REVIEWS",
+      title: 'Proven Not by Words, <span class="highlight-gold">But by Records & Change</span>',
+      desc: "Timestamped travel logs and genuine reflections from the families and guests who traveled with us.",
+      p1_num: "63 Countries",
+      p1_desc: "Firsthand field knowledge walked in person—never desk-built itineraries",
+      p2_num: "9 Countries",
+      p2_desc: "Visited 10+ times each, down to every season and hidden neighborhood",
+      p3_num: "600+ Flights",
+      p3_desc: "Seasoned mastery over aviation logistics and unexpected transit shifts",
+      p4_num: "130+ / Year",
+      p4_desc: "Active on-the-ground insights continuously updated through 2024–2025",
+      test_title: "What Parents & Guests Say About GODANI TOUR",
+      test1_text: '"Even a full year after the tour ended, my child still reaches out to CEO Song just to share updates. It wasn\'t mere sightseeing—our child met a true life mentor who broadened their worldview."',
+      test1_author: "Parent of Elite University Tour Student",
+      test1_role: "A bond still thriving one year later",
+      test2_text: '"The moment our child returned home, their eyes and attitude toward learning had completely changed. GODANI TOUR is the first travel experience that delivered genuine personal transformation, not just satisfaction."',
+      test2_author: "Parent of Global Vision Program Participant",
+      test2_role: "Real transformation witnessed after returning home",
+      gallery_title: "On-Site Gallery Across 63 Countries",
+      gallery_zoom: "🔍 View Larger"
+    },
+    faq: {
+      subtitle: "FAQ",
+      title: 'Frequently Asked <span class="highlight-gold">Questions</span>',
+      desc: "Key answers about traveling personally escorted by the founder of GODANI TOUR.",
+      q1: "Q1. What makes GODANI TOUR different from standard package agencies?",
+      a1: "Standard agencies send guests off and hand them over to outsourced local guides. At GODANI TOUR, the founder who planned your journey accompanies you personally from departure to return—handling escorting, guiding, VIP protocol, and wellness care directly.",
+      q2: "Q2. Are there really zero extra charges for options, tips, or shopping?",
+      a2: "Yes, 100%. The price confirmed before departure is your final price. We never push paid add-on excursions, never ask for guide or driver tips, and never schedule mandatory shopping stops.",
+      q3: "Q3. Is this tour suitable for seniors or guests concerned about stamina?",
+      a3: "Our founder is a licensed Traditional Chinese Medicine (TCM) doctor who attentively monitors guests' vitality and comfort throughout the journey. Instead of exhausting schedules, we pace every day safely around your condition.",
+      q4: "Q4. Can international guests inquire in English and request bespoke itineraries?",
+      a4: "Yes. We warmly welcome international VIPs, families, and private groups. Whether you are visiting Korea for K-Culture, medical wellness, or private luxury—or joining our global elite university mentoring tours—our founder coordinates everything directly via KakaoTalk, LINE, or email.",
+      banner_badge: "💬 100% Direct Reply from Our CEO",
+      banner_title: "Planning a bespoke journey? Ask our founder directly!",
+      banner_btn: "1:1 Direct CEO Consultation"
+    },
+    footer: {
+      promise_tag: "3-ZERO PROMISE",
+      promise_text: "0% Option · 0 Tip · 0 Shopping",
+      insurance_text: "KRW 250M Surety Insurance",
+      privacy_btn: "Privacy Policy",
+      terms_btn: "Terms & Overseas Travel Conditions",
+      business_check: "Business Verification",
+      lbl_company: "Company:",
+      lbl_ceo: "CEO:",
+      lbl_biz_num: "Business Reg. No.:",
+      lbl_tour_reg: "Travel Agency License:",
+      lbl_mail_order: "E-Commerce Reg. No.:",
+      lbl_address: "Address:",
+      lbl_tel: "Phone:",
+      lbl_email: "Email:",
+      lbl_hours: "Hours:",
+      lbl_consult: "Direct Channel:",
+      lbl_guarantee: "Guarantee Insurance:",
+      company_name: "GODANI TOUR",
+      ceo: "Min-woo Song",
+      biz_num: "450-40-01272",
+      tour_reg: "General Travel Business 26004-2025-000003",
+      mail_order: "2025-Daegu Suseong-gu-0871",
+      address: "B1 Agora 11, Bldg 108, 95 Dongdaegu-ro, Suseong-gu, Daegu, South Korea",
+      tel: "+82-10-2173-2707",
+      email: "daifudaniel@naver.com",
+      hours: "09:00 – 18:00 KST (Open Year-Round · Direct CEO Support)",
+      consult_channel: "1:1 Direct CEO Consultation (KakaoTalk)",
+      guarantee_info: "Operating & Package Travel Surety Insurance (KRW 250M via Seoul Guarantee Insurance)",
+      copyright: "© 2026 GODANI TOUR. All Rights Reserved.",
+      tagline: "Founder-Escorted Bespoke Purpose Travel"
+    },
+    modals: {
+      privacy_title: "Privacy Policy",
+      privacy_body: `<p class="policy-intro">GODANI TOUR ("the Company") values your personal information and strictly complies with the Personal Information Protection Act of the Republic of Korea and applicable regulations.</p>
+        <h4>1. Purpose of Collection & Use</h4>
+        <ul>
+          <li>Tour reservations, bespoke consultation, itinerary planning, and contract fulfillment</li>
+          <li>Flight and accommodation bookings, travel insurance enrollment, and immigration assistance</li>
+          <li>Customer support, emergency contact during travel, and essential notices</li>
+        </ul>
+        <h4>2. Personal Information Collected</h4>
+        <ul>
+          <li><strong>Required:</strong> Full name (Korean/English), mobile phone number, email address, date of birth, passport number and expiration date (for international travel)</li>
+          <li><strong>Optional:</strong> Health conditions and dietary preferences (for bespoke wellness care)</li>
+        </ul>
+        <h4>3. Retention & Use Period</h4>
+        <p>Personal data is destroyed without delay once the purpose of collection has been fulfilled. Where retention is required under applicable e-commerce and consumer protection laws, records are securely retained for the statutory period:</p>
+        <ul>
+          <li>Records of contracts or withdrawal of offers: 5 years</li>
+          <li>Records of payments and supply of services: 5 years</li>
+          <li>Records of consumer complaints or dispute resolution: 3 years</li>
+        </ul>
+        <h4>4. Privacy Officer</h4>
+        <p><strong>Officer:</strong> CEO Min-woo Song | <strong>Phone:</strong> +82-10-2173-2707 | <strong>Email:</strong> daifudaniel@naver.com</p>`,
+      terms_title: "Terms & Overseas Travel Conditions",
+      terms_body: `<p class="policy-intro">These terms comply with the Korea Fair Trade Commission Standard Terms for Overseas Travel (Standard Clause No. 10021) and define the rights and obligations between GODANI TOUR and travelers.</p>
+        <h4>Article 1 (Purpose)</h4>
+        <p>These terms govern the rights, duties, and responsibilities between GODANI TOUR ("the Company") and travelers who enter into a travel contract.</p>
+        <h4>Article 2 (3-Zero Promise & Transparent Pricing)</h4>
+        <p>The Company strictly eliminates forced local options, guide/driver tips, and mandatory shopping stops (3-Zero Policy), and never demands additional charges beyond the confirmed contract amount.</p>
+        <h4>Article 3 (Trust Guarantee & Liability Coverage)</h4>
+        <p>Pursuant to the Tourism Promotion Act, the Company maintains <strong>KRW 250 million in Operating & Package Travel Surety Insurance (Seoul Guarantee Insurance / SGI)</strong> to protect travelers against potential losses.</p>
+        <h4>Article 4 (Cancellation & Refund Policy)</h4>
+        <p>For pre-departure cancellations, cancellation fees apply in accordance with the Fair Trade Commission Consumer Dispute Resolution Standards and Standard Overseas Travel Terms:</p>
+        <ul>
+          <li>30+ days prior to departure: Full refund of deposit</li>
+          <li>Up to 20 days prior to departure: 10% of total tour fare</li>
+          <li>Up to 10 days prior to departure: 15% of total tour fare</li>
+          <li>Up to 8 days prior to departure: 20% of total tour fare</li>
+          <li>Up to 1 day prior to departure: 30% of total tour fare</li>
+          <li>On the day of departure: 50% of total tour fare</li>
+        </ul>
+        <p class="policy-note">* For bespoke arrangements involving custom flights or exclusive private accommodations, special cancellation terms may apply with prior written notice.</p>`,
+      confirm_btn: "Close"
+    },
+    floating: {
+      kakaoText: "Kakao 1:1 Chat",
+      lineText: "LINE 1:1 Chat",
+      kakaoAria: "Start 1:1 consultation on KakaoTalk",
+      lineAria: "Start 1:1 consultation on LINE"
     }
   },
 
@@ -442,12 +802,12 @@ export const translations = {
       quote: "「代表、それなら私の旅行に一緒に来てくれませんか？」",
       p2: "その一言がすべての始まりでした。ゴダニツアーはお客様だけを飛行機に乗せることはありません。代表本人が直接企画し、出発から帰国まで全行程をお供します。",
       roles_title: "代表1人が直接担う6つの必須機能",
-      role1: "📝 企画 (独自設計)",
-      role2: "💬 コンサル (即問即答)",
-      role3: "🚩 添乗 (空港から同行)",
-      role4: "🗣️ ガイド (専門解説)",
-      role5: "✨ VIP待遇 (専属アテンド)",
-      role6: "🩺 健康管理 (中医師ケア)",
+      role1: "📝 <strong>企画</strong> (独自設計)",
+      role2: "💬 <strong>コンサル</strong> (即問即答)",
+      role3: "🚩 <strong>添乗</strong> (空港から同行)",
+      role4: "🗣️ <strong>ガイド</strong> (専門解説)",
+      role5: "✨ <strong>VIP待遇</strong> (専属アテンド)",
+      role6: "🩺 <strong>健康管理</strong> (中医師ケア)",
       roles_note: "※ 下請けや外部ガイドへの丸投げは一切ございません。全責任を代表自らが持ちます。"
     },
     proof: {
@@ -495,6 +855,17 @@ export const translations = {
       privacy_btn: "個人情報保護方針",
       terms_btn: "利用規約および標準旅行業約款",
       business_check: "事業者情報確認",
+      lbl_company: "商号:",
+      lbl_ceo: "代表者名:",
+      lbl_biz_num: "事業者登録番号:",
+      lbl_tour_reg: "観光事業登録番号:",
+      lbl_mail_order: "通信販売業申告番号:",
+      lbl_address: "所在地:",
+      lbl_tel: "代表連絡先:",
+      lbl_email: "代表メール:",
+      lbl_hours: "相談対応時間:",
+      lbl_consult: "相談窓口:",
+      lbl_guarantee: "保証保険情報:",
       company_name: "ゴダニ（Godani）ツアー",
       ceo: "宋旻佑 (SONG MINWOO)",
       biz_num: "450-40-01272",
@@ -511,7 +882,46 @@ export const translations = {
     },
     modals: {
       privacy_title: "個人情報保護方針",
+      privacy_body: `<p class="policy-intro">ゴダニ（Godani）ツアー（以下「当社」）は、お客様の個人情報を大切に保護し、韓国個人情報保護法および関係法令を遵守いたします。</p>
+        <h4>1. 個人情報の収集および利用目的</h4>
+        <ul>
+          <li>旅行商品の予約・ご相談、日程企画および契約の履行</li>
+          <li>航空券・宿泊手配、旅行者保険加入および出入国手続きのサポート</li>
+          <li>お客様からのお問い合わせ対応、緊急連絡および重要事項のご案内</li>
+        </ul>
+        <h4>2. 収集する個人情報項目</h4>
+        <ul>
+          <li><strong>必須項目:</strong> 氏名（漢字・英字）、連絡先（携帯電話）、メールアドレス、生年月日、パスポート番号および有効期限（海外渡航時）</li>
+          <li><strong>任意項目:</strong> 健康状態および食習慣（ウェルネスケア対応のため）</li>
+        </ul>
+        <h4>3. 個人情報の保有および利用期間</h4>
+        <p>原則として、収集・利用目的が達成された後は遅滞なく破棄いたします。ただし、電子商取引法等の関係法令により保存が義務付けられている場合は、法令で定められた期間安全に保管いたします。</p>
+        <ul>
+          <li>契約または申込撤回等に関する記録: 5年</li>
+          <li>代金決済およびサービス提供に関する記録: 5年</li>
+          <li>お客様の苦情または紛争処理に関する記録: 3年</li>
+        </ul>
+        <h4>4. 個人情報保護責任者</h4>
+        <p><strong>責任者:</strong> 宋旻佑 代表 | <strong>連絡先:</strong> +82-10-2173-2707 | <strong>メール:</strong> daifudaniel@naver.com</p>`,
       terms_title: "利用規約および標準旅行業約款",
+      terms_body: `<p class="policy-intro">本規約は韓国公正取引委員会の標準旅行業約款（第10021号 国外旅行標準約款）を遵守し、ゴダニ（Godani）ツアーとご旅行者様との権利および義務を定めます。</p>
+        <h4>第1条（目的）</h4>
+        <p>本規約は、ゴダニ（Godani）ツアー（以下「当社」）と旅行契約を締結されるお客様との間の権利・義務および責任事項を定めることを目的とします。</p>
+        <h4>第2条（3つの安心と透明な確定料金制）</h4>
+        <p>当社は、現地での強制オプション・ガイド／運転手へのチップ・義務的なショッピング（3無）を一切排除し、ご契約時に確定した金額以外の追加費用を請求いたしません。</p>
+        <h4>第3条（信頼保証および損害賠償）</h4>
+        <p>当社は韓国観光振興法に基づき、旅行中の万が一の事故や損害に備え、<strong>2.5億ウォン規模の営業保証保険および企画旅行保証保険（ソウル保証保険）</strong>に加入しております。</p>
+        <h4>第4条（契約締結および取消・払戻規定）</h4>
+        <p>ご出発前の契約解除およびキャンセルにつきましては、公正取引委員会の消費者紛争解決基準および国外旅行標準約款に基づき、以下の取消料が適用されます。</p>
+        <ul>
+          <li>ご出発30日前までのご通知: 申込金全額返金</li>
+          <li>ご出発20日前までのご通知: 旅行代金の10%</li>
+          <li>ご出発10日前までのご通知: 旅行代金の15%</li>
+          <li>ご出発8日前までのご通知: 旅行代金の20%</li>
+          <li>ご出発1日前までのご通知: 旅行代金の30%</li>
+          <li>ご出発当日のご通知: 旅行代金の50%</li>
+        </ul>
+        <p class="policy-note">※ オーダーメイド航空券や専用宿泊施設などの特約が適用される商品につきましては、事前にご案内する別途特約取消規定が適用される場合があります。</p>`,
       confirm_btn: "確認"
     },
     floating: {
