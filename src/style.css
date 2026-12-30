@@ -251,47 +251,11 @@ img {
   font-weight: 900;
   letter-spacing: 0.5px;
   color: var(--accent-navy);
-  display: inline-flex;
+  display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 6px;
   white-space: nowrap;
   flex-shrink: 0;
-}
-
-.brand-logo-mark {
-  width: 36px;
-  height: 36px;
-  flex-shrink: 0;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  border-radius: 9px;
-  box-shadow: 0 3px 10px rgba(15, 39, 68, 0.18);
-  transition: transform var(--transition-fast), box-shadow var(--transition-fast);
-}
-
-.brand-logo-mark svg {
-  width: 100%;
-  height: 100%;
-  display: block;
-}
-
-.brand-logo:hover .brand-logo-mark {
-  transform: translateY(-1px) scale(1.03);
-  box-shadow: 0 5px 14px rgba(15, 39, 68, 0.25);
-}
-
-.brand-logo-text {
-  display: inline-flex;
-  align-items: baseline;
-  gap: 6px;
-  line-height: 1.1;
-}
-
-.brand-logo-main {
-  display: inline-flex;
-  align-items: baseline;
-  gap: 4px;
 }
 
 .logo-accent {
@@ -303,7 +267,7 @@ img {
   font-size: 0.8rem;
   font-weight: 600;
   color: var(--accent-gold);
-  margin-left: 2px;
+  margin-left: 4px;
   white-space: nowrap;
 }
 
@@ -1945,12 +1909,6 @@ html[lang="en"] .pnum {
   align-items: center;
 }
 
-.footer-header .brand-logo-mark {
-  width: 34px;
-  height: 34px;
-  box-shadow: 0 3px 12px rgba(252, 211, 77, 0.2);
-}
-
 .footer-header .logo-accent {
   color: #fcd34d;
   font-weight: 900;
@@ -2311,11 +2269,6 @@ html[lang="en"] .pnum {
 @media (max-width: 1180px) and (min-width: 993px) {
   .brand-logo {
     font-size: 1.22rem;
-    gap: 8px;
-  }
-  .brand-logo-mark {
-    width: 32px;
-    height: 32px;
   }
   .nav-links {
     gap: 14px;
@@ -2708,24 +2661,8 @@ html[lang="en"] .pnum {
   .section-title { font-size: 1.5rem; }
   .hero-title { font-size: 1.55rem; letter-spacing: -0.3px; }
   
-  .brand-logo { font-size: 1.08rem; gap: 7px; }
-  .brand-logo-mark { width: 30px; height: 30px; border-radius: 8px; }
-  .brand-logo-text {
-    flex-direction: column;
-    align-items: flex-start;
-    justify-content: center;
-    gap: 1px;
-    line-height: 1.05;
-  }
-  .brand-logo-main { font-size: 1.06rem; }
-  .brand-logo .logo-sub { font-size: 0.66rem; margin-left: 0; }
-  .footer-header .brand-logo-text {
-    flex-direction: row;
-    align-items: baseline;
-    gap: 6px;
-  }
-  .footer-header .brand-logo-main { font-size: 1.2rem; }
-  .footer-header .logo-sub { font-size: 0.78rem; }
+  .brand-logo { font-size: 1.25rem; gap: 5px; }
+  .brand-logo .logo-sub { font-size: 0.76rem; }
   .lang-switcher { padding: 2px 4px; gap: 1px; }
   .lang-btn { padding: 3px 8px; font-size: 0.74rem; }
   .lang-btn .lang-text { font-size: 0.74rem; }
@@ -2798,10 +2735,8 @@ html[lang="en"] .pnum {
 }
 
 @media (max-width: 380px) {
-  .brand-logo { font-size: 1rem; gap: 6px; }
-  .brand-logo-mark { width: 27px; height: 27px; border-radius: 7px; }
-  .brand-logo-main { font-size: 0.98rem; }
-  .brand-logo .logo-sub { font-size: 0.62rem; }
+  .brand-logo { font-size: 1.15rem; gap: 4px; }
+  .brand-logo .logo-sub { font-size: 0.72rem; }
   .lang-switcher { padding: 2px 3px; }
   .lang-btn { padding: 3px 6px; font-size: 0.72rem; }
   .floating-consult-group {
@@ -2823,9 +2758,7 @@ html[lang="en"] .pnum {
 }
 
 @media (max-width: 350px) {
-  .brand-logo { font-size: 0.95rem; gap: 5px; }
-  .brand-logo-mark { width: 25px; height: 25px; }
-  .brand-logo-main { font-size: 0.92rem; }
+  .brand-logo { font-size: 1.05rem; }
   .brand-logo .logo-sub { display: none; }
   .lang-switcher { padding: 1px 3px; }
   .lang-btn { padding: 2px 5px; font-size: 0.68rem; }
