@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <defs>
+    <linearGradient id="goNavy" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#133158"/>
+      <stop offset="55%" stop-color="#0b203b"/>
+      <stop offset="100%" stop-color="#061325"/>
+    </linearGradient>
+    <linearGradient id="goGold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fef08a"/>
+      <stop offset="48%" stop-color="#e5b93c"/>
+      <stop offset="100%" stop-color="#b48e24"/>
+    </linearGradient>
+  </defs>
+  <!-- Deep Royal Navy Squircle -->
+  <rect width="64" height="64" rx="15" fill="url(#goNavy)"/>
+  <!-- Refined Gold Inset Border -->
+  <rect x="2.5" y="2.5" width="59" height="59" rx="12.8" fill="none" stroke="url(#goGold)" stroke-width="1.5" stroke-opacity="0.72"/>
+  <!-- Soaring Flight Horizon Arc & Wing Tip -->
+  <path d="M 13.5 19.5 Q 30 11.8 46.5 16" fill="none" stroke="url(#goGold)" stroke-width="2.1" stroke-linecap="round"/>
+  <path d="M 44 12.6 L 52.2 16.4 L 44.8 19.1 L 46.7 16.1 Z" fill="#fef08a"/>
+  <!-- Bold Architectural G -->
+  <path d="M 24.9 29.8 A 8.9 8.9 0 1 0 28.5 37.2 L 20.4 37.2" fill="none" stroke="url(#goGold)" stroke-width="5.2" stroke-linecap="butt" stroke-linejoin="miter"/>
+  <!-- Bold Architectural O -->
+  <circle cx="44.4" cy="37.2" r="8.9" fill="none" stroke="url(#goGold)" stroke-width="5.2"/>
+  <!-- Subtle 4-Point Compass Star inside O -->
+  <path d="M 44.4 33 L 45.5 36.1 L 48.6 37.2 L 45.5 38.3 L 44.4 41.4 L 43.3 38.3 L 40.2 37.2 L 43.3 36.1 Z" fill="#fef08a"/>
+</svg>
