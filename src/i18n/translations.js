@@ -4,7 +4,7 @@
 export const translations = {
   ko: {
     meta: {
-      title: "고다니투어 | GODANI TOUR — 대표가 함께 떠나는 프리미엄 목적 여행",
+      title: "고다니투어 | GODANI TOUR : 대표가 함께 떠나는 프리미엄 목적 여행",
       description: "일반 여행사는 손님을 보내지만, 고다니투어는 대표가 함께 떠납니다. 3無(옵션·팁·쇼핑 0%), 600+ 비행 경험, 중의사·학원장 경력 대표의 100% 직접 인솔 웰니스·명문대·럭셔리 목적 여행."
     },
     nav: {
@@ -18,8 +18,8 @@ export const translations = {
       consultBtn: "카톡 1:1 상담"
     },
     hero: {
-      title: '고다니투어는 <br class="mobile-break"><span class="highlight-gold">대표가 함께</span> 떠납니다.',
-      description: '63개국 탐방, 600회 비행 노하우<br>기획, 인솔, 맞춤 가이드, 건강케어까지<br>경험이 다른 여행.',
+      title: '고다니투어는<br><span class="highlight-gold">대표가 함께</span> 떠납니다.',
+      description: '63개국 600회 비행 경험의 대표가 기획부터 공항 인솔, 전문 가이드, 중의사 건강케어까지 전 일정을 직접 함께합니다.',
       btnLineup: "5대 목적 여행 둘러보기",
       btnConsult: "카톡 1:1 상담",
       stat1_num: "63개국",
@@ -87,7 +87,7 @@ export const translations = {
       r3_std: "출발할 때 (공항 배웅 후 끝)",
       r3_godani: "무사히 집에 돌아왔을 때",
       r4_cat: "수익원 & 비용",
-      r4_std: "옵션 · 팁 · mandatory 쇼핑 수수료",
+      r4_std: "옵션 · 팁 · 의무 쇼핑 수수료",
       r4_godani: "투명한 여행 대금만 (3無 정책)",
       r5_cat: "돌발 상황 대응",
       r5_std: "현지 가이드 자율 처리 / 본사 지연",
@@ -314,7 +314,7 @@ export const translations = {
 
   en: {
     meta: {
-      title: "GODANI TOUR — Founder-Escorted Bespoke Purpose Travel",
+      title: "GODANI TOUR: Founder-Escorted Bespoke Purpose Travel",
       description: "Ordinary agencies send guests away. At GODANI TOUR, our founder travels with you from departure to return. 3-Zero Guarantee (0% forced options, 0 tips, 0 shopping), 63 countries & 600+ flights of firsthand mastery, personally led by a licensed TCM doctor & former academy director."
     },
     nav: {
@@ -328,8 +328,8 @@ export const translations = {
       consultBtn: "1:1 Inquiry"
     },
     hero: {
-      title: 'With GODANI TOUR, <br class="mobile-break"><span class="highlight-gold">Our Founder Travels</span> With You.',
-      description: '63 Countries Explored · 600+ Flights of Know-How<br>From bespoke planning & escort to guiding & wellness care—<br>a journey defined by firsthand mastery.',
+      title: 'With GODANI TOUR,<br><span class="highlight-gold">Our Founder Travels</span> With You.',
+      description: 'Across 63 countries and 600+ flights, our founder personally plans, escorts, guides, and cares for your health from departure to return.',
       btnLineup: "Explore 5 Signature Tours",
       btnConsult: "1:1 Private Inquiry",
       stat1_num: "63",
@@ -372,7 +372,7 @@ export const translations = {
       title: 'Everything About Travel, <span class="highlight-gold">Answered Instantly</span>',
       desc: 'We ask "Why are you traveling?" before "Where should we go?"<br>GODANI TOUR crafts purpose-driven journeys and stays with you every step of the way.',
       card1_title: "Purpose-First Journeys",
-      card1_desc: "Beyond generic sightseeing—we design clear, transformative themes across elite education, medical wellness, K-Culture, and private retreats.",
+      card1_desc: "Beyond generic sightseeing, we design clear, transformative themes across elite education, medical wellness, K-Culture, and private retreats.",
       card2_badge: "CORE VALUE",
       card2_title: "Airport-to-Airport CEO Escort",
       card2_desc: "We don't simply send you off. The founder who designed your itinerary accompanies you personally from departure to safe return.",
@@ -385,21 +385,21 @@ export const translations = {
       desc: "Our uncompromising standard: choosing accountability over margins, and true essence over add-ons.",
       hint: "👉 Scroll horizontally to view the full comparison",
       th_item: "Comparison",
-      th_std: "Standard Travel Agency",
+      th_std: "Standard agency",
       th_godani: "GODANI TOUR",
-      r1_cat: "What They Offer",
+      r1_cat: "What you get",
       r1_std: "Cookie-cutter sightseeing packages",
       r1_godani: "Purpose-driven journeys & true companionship",
-      r2_cat: "Who Leads On-Site",
+      r2_cat: "On-site leader",
       r2_std: "Outsourced local subcontracted guides",
       r2_godani: "Our founder personally escorts the entire trip",
-      r3_cat: "When Service Ends",
+      r3_cat: "When service ends",
       r3_std: "At departure (airport send-off)",
       r3_godani: "When you arrive safely back home",
-      r4_cat: "Pricing & Margins",
+      r4_cat: "Pricing model",
       r4_std: "Forced options · tips · shopping commissions",
       r4_godani: "Transparent all-inclusive fee only (3-Zero Policy)",
-      r5_cat: "Unexpected Issues",
+      r5_cat: "Unexpected issues",
       r5_std: "Left to local guide / delayed HQ response",
       r5_godani: "Founder's instant decisions & 24/7 expert care",
       banner_badge: "ZERO NO'S",
@@ -425,7 +425,7 @@ export const translations = {
       tab1_tag: "Purpose: Motivation & Future Vision",
       tab1_cat: "LINE 01",
       tab1_title: "Elite University & Global Tech Tours",
-      tab1_summary: "Deep motivational insights from our founder, a former academy director—a turning-point journey that transforms how students see their future.",
+      tab1_summary: "Deep motivational insights from our founder, a former academy director: a turning-point journey that transforms how students see their future.",
       tab1_f1_title: "World-Class Universities & Innovators",
       tab1_f1_desc: "Go beyond campus walks with current-student mentoring and live missions",
       tab1_f2_title: "Dedicated Motivational Coaching",
@@ -449,7 +449,7 @@ export const translations = {
       tab3_tag: "Purpose: Exclusive K-Culture Immersion",
       tab3_cat: "LINE 03",
       tab3_title: "Exclusive K-Culture Private Tours",
-      tab3_summary: "Far removed from crowded group tours—experience the timeless elegance of Korean heritage alongside cutting-edge contemporary culture.",
+      tab3_summary: "Far removed from crowded group tours, experience the timeless elegance of Korean heritage alongside cutting-edge contemporary culture.",
       tab3_f1_title: "Private VIP Cultural Venues",
       tab3_f1_desc: "Exclusive reservations and curated access away from standard tourist crowds",
       tab3_f2_title: "Deep Historical & Cultural Storytelling",
@@ -473,7 +473,7 @@ export const translations = {
       tab5_tag: "Purpose: Healing & Curated Gastronomy",
       tab5_cat: "LINE 05",
       tab5_title: "Gourmet & Wellness Healing Tours",
-      tab5_summary: "Culinary secrets from 9 countries visited over 10 times each—savor pure, restorative ingredients and unhurried rejuvenation.",
+      tab5_summary: "Culinary secrets from 9 countries visited over 10 times each. Savor pure, restorative ingredients and unhurried rejuvenation.",
       tab5_f1_title: "Vetted Authentic Dining Gems",
       tab5_f1_desc: "Deeply rooted local culinary masters rather than tourist-trap restaurants",
       tab5_f2_title: "Mind-Body Wellness Gastronomy",
@@ -481,7 +481,7 @@ export const translations = {
       tab5_f3_title: "True Slow-Travel Rhythm",
       tab5_f3_desc: "Designed around deep rest and renewal rather than rushing through checklists",
       tab5_target: "Discerning travelers seeking stress relief, fine gastronomy, and true restoration",
-      targetLabel: "Recommended For:"
+      targetLabel: "Ideal for:"
     },
     founder: {
       badge_num: "600+",
@@ -490,7 +490,7 @@ export const translations = {
       title: '"People began asking me:<br><span class="highlight-gold">\'Couldn\'t you just come with us?\'</span>"',
       p1: "With 600+ flights across 63 countries, I answered every travel question immediately from firsthand experience. Then one day, a client asked:",
       quote: '"Then would you travel alongside us yourself?"',
-      p2: "That single question started it all. At GODANI TOUR, we never simply put guests on a plane—our founder personally plans the journey and accompanies you from departure to safe return.",
+      p2: "That single question started it all. At GODANI TOUR, we never simply put guests on a plane. Our founder personally plans the journey and accompanies you from departure to safe return.",
       roles_title: "6 Essential Roles Performed Directly by Our Founder",
       role1: "📝 <strong>Planning</strong> (Bespoke Design)",
       role2: "💬 <strong>Consulting</strong> (Instant Q&A)",
@@ -505,15 +505,15 @@ export const translations = {
       title: 'Proven Not by Words, <span class="highlight-gold">But by Records & Change</span>',
       desc: "Timestamped travel logs and genuine reflections from the families and guests who traveled with us.",
       p1_num: "63 Countries",
-      p1_desc: "Firsthand field knowledge walked in person—never desk-built itineraries",
+      p1_desc: "Firsthand field knowledge walked in person, never desk-built itineraries",
       p2_num: "9 Countries",
       p2_desc: "Visited 10+ times each, down to every season and hidden neighborhood",
       p3_num: "600+ Flights",
       p3_desc: "Seasoned mastery over aviation logistics and unexpected transit shifts",
       p4_num: "130+ / Year",
-      p4_desc: "Active on-the-ground insights continuously updated through 2024–2025",
+      p4_desc: "Active on-the-ground insights continuously updated through 2024 to 2025",
       test_title: "What Parents & Guests Say About GODANI TOUR",
-      test1_text: '"Even a full year after the tour ended, my child still reaches out to CEO Song just to share updates. It wasn\'t mere sightseeing—our child met a true life mentor who broadened their worldview."',
+      test1_text: '"Even a full year after the tour ended, my child still reaches out to CEO Song just to share updates. It was not mere sightseeing; our child met a true life mentor who broadened their worldview."',
       test1_author: "Parent of Elite University Tour Student",
       test1_role: "A bond still thriving one year later",
       test2_text: '"The moment our child returned home, their eyes and attitude toward learning had completely changed. GODANI TOUR is the first travel experience that delivered genuine personal transformation, not just satisfaction."',
@@ -527,13 +527,13 @@ export const translations = {
       title: 'Frequently Asked <span class="highlight-gold">Questions</span>',
       desc: "Key answers about traveling personally escorted by the founder of GODANI TOUR.",
       q1: "Q1. What makes GODANI TOUR different from standard package agencies?",
-      a1: "Standard agencies send guests off and hand them over to outsourced local guides. At GODANI TOUR, the founder who planned your journey accompanies you personally from departure to return—handling escorting, guiding, VIP protocol, and wellness care directly.",
+      a1: "Standard agencies send guests off and hand them over to outsourced local guides. At GODANI TOUR, the founder who planned your journey accompanies you personally from departure to return, handling escorting, guiding, VIP protocol, and wellness care directly.",
       q2: "Q2. Are there really zero extra charges for options, tips, or shopping?",
       a2: "Yes, 100%. The price confirmed before departure is your final price. We never push paid add-on excursions, never ask for guide or driver tips, and never schedule mandatory shopping stops.",
       q3: "Q3. Is this tour suitable for seniors or guests concerned about stamina?",
       a3: "Our founder is a licensed Traditional Chinese Medicine (TCM) doctor who attentively monitors guests' vitality and comfort throughout the journey. Instead of exhausting schedules, we pace every day safely around your condition.",
       q4: "Q4. Can international guests inquire in English and request bespoke itineraries?",
-      a4: "Yes. We warmly welcome international VIPs, families, and private groups. Whether you are visiting Korea for K-Culture, medical wellness, or private luxury—or joining our global elite university mentoring tours—our founder coordinates everything directly via KakaoTalk, LINE, or email.",
+      a4: "Yes. We warmly welcome international VIPs, families, and private groups. Whether you are visiting Korea for K-Culture, medical wellness, or private luxury, or joining our global elite university mentoring tours, our founder coordinates everything directly via KakaoTalk, LINE, or email.",
       banner_badge: "💬 100% Direct Reply from Our CEO",
       banner_title: "Planning a bespoke journey? Ask our founder directly!",
       banner_btn: "1:1 Direct CEO Consultation"
@@ -564,7 +564,7 @@ export const translations = {
       address: "B1 Agora 11, Bldg 108, 95 Dongdaegu-ro, Suseong-gu, Daegu, South Korea",
       tel: "+82-10-2173-2707",
       email: "daifudaniel@naver.com",
-      hours: "09:00 – 18:00 KST (Open Year-Round · Direct CEO Support)",
+      hours: "09:00 to 18:00 KST (Open Year-Round · Direct CEO Support)",
       consult_channel: "1:1 Direct CEO Consultation (KakaoTalk)",
       guarantee_info: "Operating & Package Travel Surety Insurance (KRW 250M via Seoul Guarantee Insurance)",
       copyright: "© 2026 GODANI TOUR. All Rights Reserved.",
@@ -624,7 +624,7 @@ export const translations = {
 
   ja: {
     meta: {
-      title: "ゴダニツアー | GODANI TOUR — 代表が全行程に同行するプレミアム目的特化ツアー",
+      title: "ゴダニツアー | GODANI TOUR : 代表が全行程に同行するプレミアム目的特化ツアー",
       description: "一般的な旅行会社は手配のみで委託しますが、ゴダニツアーは代表自らが空港から帰国まで全行程に直接同行します。3つのNO（オプション・チップ・強制ショッピング一切なし）、63カ国・600回以上の渡航経験、中医師（中国国家資格医師）・元学習塾長の代表が完全アテンドするウェルネス・名門大・ラグジュアリー特化旅。"
     },
     nav: {
@@ -638,8 +638,8 @@ export const translations = {
       consultBtn: "1:1 お問い合わせ"
     },
     hero: {
-      title: 'ゴダニツアーは <br class="mobile-break"><span class="highlight-gold">代表自らが同行</span> いたします。',
-      description: '世界63カ国、600回以上のフライト経験<br>企画から添乗、専属ガイド、体調管理まで<br>他では体験できない、信頼と感動の韓国旅。',
+      title: 'ゴダニツアーは<br><span class="highlight-gold">代表自らが同行</span>いたします。',
+      description: '世界63カ国・600回以上の渡航経験を持つ代表自らが、企画から空港添乗、専属ガイド、中医師の体調ケアまで全行程をご一緒します。',
       btnLineup: "5大目的特化ツアーを見る",
       btnConsult: "1:1 お問い合わせ",
       stat1_num: "63カ国",
